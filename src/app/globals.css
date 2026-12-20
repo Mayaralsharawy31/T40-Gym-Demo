@@ -95,6 +95,43 @@
     background: linear-gradient(90deg, transparent, rgb(169 200 255 / 0.9), transparent);
     height: 1px;
   }
+  /* Section divider: a thin LED strip, like the gym's wall lighting */
+  .led-divider {
+    position: relative;
+  }
+  .led-divider::before {
+    content: "";
+    position: absolute;
+    inset: 0 10% auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(169 200 255 / 0.55), transparent);
+  }
+  /* Cards light up along the top edge on hover (CSS only, no JS) */
+  .led-hover {
+    position: relative;
+  }
+  .led-hover::after {
+    content: "";
+    position: absolute;
+    inset: -1px 12% auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(169 200 255 / 0.95), transparent);
+    box-shadow: 0 0 14px 1px rgb(111 157 255 / 0.55);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  .led-hover:hover::after {
+    opacity: 1;
+  }
+  /* Very subtle dark stone texture, inspired by the marble logo wall.
+     A tiny inline SVG noise: no image request, rendered once by the browser. */
+  .bg-stone {
+    background-color: var(--color-ink-900);
+    background-image:
+      radial-gradient(80% 60% at 15% 0%, rgb(255 255 255 / 0.035), transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.035' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
   .text-glow {
     text-shadow: 0 0 24px rgb(111 157 255 / 0.55);
   }

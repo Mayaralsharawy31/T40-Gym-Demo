@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ImageIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +17,7 @@ export function DemoPhoto({
   label,
   official = false,
   priority = false,
+  sizes = "(max-width: 768px) 50vw, 25vw",
   tone = "blue",
   overlay = true,
   labelPosition = "top-left",
@@ -28,6 +30,7 @@ export function DemoPhoto({
   label?: string; // what the photo shows, e.g. "Strength floor"
   official?: boolean;
   priority?: boolean; // load immediately (hero images)
+  sizes?: string; // rendered width hint for responsive image sizes
   tone?: "blue" | "warm" | "steel";
   overlay?: boolean; // darken the photo so it sits in the dark UI
   labelPosition?: "top-left" | "top-right" | "bottom-right";
@@ -46,8 +49,17 @@ export function DemoPhoto({
     <div className={cn("relative overflow-hidden rounded-card border border-line bg-ink-800", className)}>
       {src ? (
         <>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt={alt} loading={priority ? "eager" : "lazy"} className={cn("absolute inset-0 size-full object-cover", imgClassName)} />
+          {/* next/image serves a resized WebP/AVIF for the slot size: much lighter than the original JPG */}
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes={sizes}
+            preload={priority}
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : undefined}
+            className={cn("object-cover", imgClassName)}
+          />
           {overlay && <div className="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-ink-950/10 to-transparent" />}
         </>
       ) : (

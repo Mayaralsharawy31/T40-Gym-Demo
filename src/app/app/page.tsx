@@ -135,7 +135,7 @@ export default function MemberHome() {
             const left = spotsLeft(state, session);
             return (
               <div key={session.id} className="w-60 shrink-0 snap-start overflow-hidden rounded-card border border-line bg-ink-700">
-                <DemoPhoto src={cls?.image} alt={cls?.name} labelPosition="top-right" className="h-32 rounded-none border-0">
+                <DemoPhoto src={cls?.image} alt={cls?.name} labelPosition="top-right" sizes="240px" className="h-32 rounded-none border-0">
                   <div className="flex h-full items-end p-3">
                     <span className="rounded-md bg-ink-950/75 px-2 py-1 text-[0.7rem] font-semibold text-white backdrop-blur">
                       {formatWeekday(session.startsAt)} {new Date(session.startsAt).getDate()} · {formatTime(session.startsAt)}

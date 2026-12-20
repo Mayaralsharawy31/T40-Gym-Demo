@@ -20,13 +20,13 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           </Link>
           <nav className="hidden items-center gap-1 lg:flex">
             {siteNav.map((item) => (
-              <SmartLink key={item.href} href={item.href} className="rounded-full px-3.5 py-2 text-sm text-steel-200 transition-colors hover:text-bone">
+              <SmartLink key={item.href} href={item.href} className="rounded-full px-2.5 py-2 text-sm text-steel-200 transition-colors hover:text-bone xl:px-3.5">
                 {item.label}
               </SmartLink>
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <ButtonLink href="/app" variant="ghost" size="sm" className="hidden sm:inline-flex">
+            <ButtonLink href="/app" variant="ghost" size="sm" className="hidden sm:inline-flex lg:hidden xl:inline-flex">
               Member login
             </ButtonLink>
             <SmartLink href="/free-trial" className={buttonClasses({ size: "sm" })}>
