@@ -39,14 +39,14 @@ export default function TrainingHome() {
       <div className="mt-5 px-5">
         <button
           onClick={() => start(next?.id)}
-          className="flex w-full items-center gap-4 rounded-xl border border-blue-100 bg-blue-50 px-4 py-4 text-left text-graphite transition-colors hover:bg-blue-100/70"
+          className="flex w-full items-center gap-4 rounded-xl bg-blue-600 px-4 py-4 text-left text-white shadow-[0_10px_24px_-12px_rgb(37_99_235/0.6)] transition-colors hover:bg-blue-700"
         >
-          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-blue-600 text-white">
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white/20 text-white">
             <Play className="size-5 translate-x-px fill-current" />
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-[1.05rem] font-semibold">{active ? "Resume workout" : "Start workout"}</span>
-            <span className="block truncate text-sm text-slate">{active ? active.log.name : next ? next.name : "Empty workout"}</span>
+            <span className="block truncate text-sm text-white/75">{active ? active.log.name : next ? next.name : "Empty workout"}</span>
           </span>
         </button>
         {!active && (
@@ -75,9 +75,9 @@ export default function TrainingHome() {
                   onClick={(e) => { e.preventDefault(); start(r.id); }}
                   aria-label={`Start ${r.name}`}
                   disabled={Boolean(active)}
-                  className="grid size-9 shrink-0 place-items-center rounded-full bg-blue-600 text-white transition-colors hover:bg-blue-700 disabled:bg-slate/30"
+                  className="grid size-8 shrink-0 place-items-center rounded-full border border-blue-600/40 text-blue-600 transition-colors hover:border-blue-600 hover:bg-blue-50 disabled:border-hairline disabled:text-slate/40"
                 >
-                  <Play className="size-4 translate-x-px fill-current" />
+                  <Play className="size-3.5 translate-x-px" strokeWidth={2.2} />
                 </button>
               }
             />
