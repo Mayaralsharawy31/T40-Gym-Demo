@@ -6,3 +6,4 @@ export * from "./Input";
 export * from "./SectionHeading";
 export * from "./Skeleton";
 export * from "./StatCard";
+export * from "./Modal";

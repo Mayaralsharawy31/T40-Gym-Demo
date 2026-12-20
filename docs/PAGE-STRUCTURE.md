@@ -10,7 +10,7 @@ what we will demo live to management.
 - English only for now. Arabic (right-to-left) can be added later if the client asks.
 - Temporary branding until the official logo arrives (typeset `Logo`). Photos: illustrative stock gym photos from `public/images`, each labelled "Illustrative photo" and explained in the top strip as not showing T40's facility.
 - Every unconfirmed business detail is labelled **DEMO DATA** on screen (see "Demo data policy" below).
-- Remaining pages are on hold until the current visual design is approved.
+- Phase 2 (20 Dec 2026): all public website pages built. Website forms feed the dashboard's Leads and Requests pages. Online payment is simulated (no gateway, no card details).
 
 ---
 
@@ -20,15 +20,15 @@ Audience: prospective members. Goal: show the premium experience and turn visito
 
 | Route | Page | Key sections | Connected moments |
 |---|---|---|---|
-| `/` ✅ (hero, photos, amenities) | Home | Hero ("Accentuate your uniqueness"), stats strip, amenities, signature classes (Hybrid X, Sculpt Pilates), coaches teaser, membership teaser, photo gallery, partner offer (ASC), free-trial CTA, location map | |
-| `/about` ⬜ | About | Story, values (Premium quality · Close community · Unmatched experience), facility tour gallery, Nutrition Clinic | |
-| `/classes` ⬜ | Classes & timetable | Weekly timetable with filters, class cards with intensity, "try this class free" | Spots left come from real bookings in the store |
-| `/trainers` ⬜ | Coaches | Team grid ("Meet the team behind every transformation"), coach profile drawer | Same trainer data as app & dashboard |
-| `/membership` ⬜ | Membership | Active packages, comparison table, FAQ, "Join online" CTA | Packages come from **Packages** in the dashboard |
-| `/free-trial` 🆕 ⬜ | Free trial booking | Pick interest (open gym / class / PT), date & time slot, contact details, confirmation screen | Creates a trial lead → **Leads** in dashboard |
-| `/join` 🆕 ⬜ | Online membership registration | 3 steps: choose package → personal details → start date & payment preference (pay at gym / online, simulated) → confirmation | Creates a registration → **Requests** in dashboard; approving it creates the member |
-| `/offers` ⬜ | Offers | Public offers (sample offers until T40 confirms real ones) | Offers posted in dashboard appear here |
-| `/contact` ⬜ | Contact | Address, hours, map, WhatsApp/call buttons, contact form | Contact form → **Leads** |
+| `/` ✅ | Home | Hero ("Accentuate your uniqueness"), stats strip, amenities, signature classes (Hybrid X, Sculpt Pilates), coaches teaser, membership teaser, photo gallery, partner offer (ASC), free-trial CTA, location map | |
+| `/about` ✅ | About | Story, values (Premium quality · Close community · Unmatched experience), facility tour gallery, Nutrition Clinic | |
+| `/classes` ✅ | Classes & timetable | Weekly timetable with filters, class cards with intensity, "try this class free" | Spots left come from real bookings in the store |
+| `/trainers` ✅ | Coaches | Team grid ("Meet the team behind every transformation"), coach profile drawer | Same trainer data as app & dashboard |
+| `/membership` ✅ | Membership | Active packages, comparison table, FAQ, "Join online" CTA | Packages come from **Packages** in the dashboard |
+| `/free-trial` 🆕 ✅ | Free trial booking | Pick interest (open gym / class / PT), date & time slot, contact details, confirmation screen | Creates a trial lead → **Leads** in dashboard |
+| `/join` 🆕 ✅ | Online membership registration | 3 steps: choose package → personal details → start date & payment preference (pay at gym / online, simulated) → confirmation | Creates a registration → **Requests** in dashboard; approving it creates the member |
+| `/offers` ✅ | Offers | Public offers (sample offers until T40 confirms real ones) | Offers posted in dashboard appear here |
+| `/contact` ✅ | Contact | Address, hours, map, WhatsApp/call buttons, contact form | Contact form → **Leads** |
 
 ## 2. Member app (`/app`), mobile-first
 
@@ -60,11 +60,11 @@ The menu shows only the pages the signed-in employee's role allows (built in the
 | `/admin` ✅ (KPIs + feeds) | Overview | KPIs, live check-in feed, new leads, pending requests, expiring memberships, attendance chart | Everything updates live from the other two interfaces |
 | `/admin/members` ⬜ | Members | Searchable table, status filters, add member | |
 | `/admin/members/[id]` ⬜ | Member profile | Package, visits, class & PT bookings, payments, requests, notes, renew / freeze manually | |
-| `/admin/requests` 🆕 ⬜ | Requests | Tabs: **Renewals**, **Freezes**, **Online registrations**. Approve / reject with one click | Receives app renewal/freeze requests and website sign-ups; approval updates the member in the app |
+| `/admin/requests` 🆕 ✅ | Requests | Tabs: **Renewals**, **Freezes**, **Online registrations**. Approve / reject with one click | Receives app renewal/freeze requests and website sign-ups; approval updates the member in the app |
 | `/admin/check-ins` ⬜ | Check-ins | Live feed, manual check-in, hourly traffic chart | Receives app check-ins in real time |
 | `/admin/classes` ⬜ | Classes & schedule | Weekly calendar, session rosters, capacity bars | Receives app bookings |
 | `/admin/personal-training` 🆕 ⬜ | Personal training | Calendar by coach, incoming requests (confirm / decline), completed sessions, PT revenue | Receives app PT requests |
-| `/admin/leads` ⬜ | Leads (CRM) | Kanban by status (new → contacted → trial booked → converted), trial date, convert to member | Receives website trial & contact forms |
+| `/admin/leads` ✅ | Leads (CRM) | Kanban by status (new → contacted → trial booked → converted), trial date, convert to member | Receives website trial & contact forms |
 | `/admin/payments` ⬜ | Payments | Transactions, record payment, revenue by package & method | |
 | `/admin/packages` 🆕 ⬜ | Membership packages | List of packages, create / edit (name, price, duration, features, freeze days, PT sessions), show/hide on website, members per package | Changes appear on the website pricing and the app renewal options |
 | `/admin/trainers` ⬜ | Trainers | Coach list, classes & PT per coach, assigned members, ratings | |

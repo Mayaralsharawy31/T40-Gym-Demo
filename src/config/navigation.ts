@@ -19,18 +19,18 @@ export interface NavItem {
 
 export const siteNav: NavItem[] = [
   { href: "/", label: "Home", icon: "Home", built: true },
-  { href: "/about", label: "About", icon: "Info", built: false },
-  { href: "/classes", label: "Classes", icon: "CalendarDays", built: false },
-  { href: "/trainers", label: "Coaches", icon: "Users", built: false },
-  { href: "/membership", label: "Membership", icon: "BadgeCheck", built: false },
-  { href: "/offers", label: "Offers", icon: "Tag", built: false },
-  { href: "/contact", label: "Contact", icon: "MapPin", built: false },
+  { href: "/about", label: "About", icon: "Info", built: true },
+  { href: "/classes", label: "Classes", icon: "CalendarDays", built: true },
+  { href: "/trainers", label: "Coaches", icon: "Users", built: true },
+  { href: "/membership", label: "Membership", icon: "BadgeCheck", built: true },
+  { href: "/offers", label: "Offers", icon: "Tag", built: true },
+  { href: "/contact", label: "Contact", icon: "MapPin", built: true },
 ];
 
 /** Website conversion flows (linked from buttons, not the menu). */
 export const siteFlows: NavItem[] = [
-  { href: "/free-trial", label: "Book a free trial", icon: "CalendarPlus", built: false },
-  { href: "/join", label: "Join online", icon: "UserPlus", built: false },
+  { href: "/free-trial", label: "Book a free trial", icon: "CalendarPlus", built: true },
+  { href: "/join", label: "Join online", icon: "UserPlus", built: true },
 ];
 
 export const appNav: NavItem[] = [
@@ -50,12 +50,12 @@ export const appNav: NavItem[] = [
 export const adminNav: NavItem[] = [
   { href: "/admin", label: "Overview", icon: "LayoutDashboard", built: true, permission: "dashboard.view" },
   { href: "/admin/members", label: "Members", icon: "Users", built: false, permission: "members.view" },
-  { href: "/admin/requests", label: "Requests", icon: "ClipboardCheck", built: false, permission: "requests.review" },
+  { href: "/admin/requests", label: "Requests", icon: "ClipboardCheck", built: true, permission: "requests.review" },
   { href: "/admin/check-ins", label: "Check-ins", icon: "ScanLine", built: false, permission: "checkins.manage" },
   { href: "/admin/classes", label: "Classes", icon: "CalendarDays", built: false, permission: "classes.manage" },
   { href: "/admin/personal-training", label: "Personal training", icon: "UserCheck", built: false, permission: "pt.manage" },
   { href: "/admin/training", label: "Training plans", icon: "Dumbbell", built: true, permission: "pt.manage" },
-  { href: "/admin/leads", label: "Leads", icon: "Inbox", built: false, permission: "leads.manage" },
+  { href: "/admin/leads", label: "Leads", icon: "Inbox", built: true, permission: "leads.manage" },
   { href: "/admin/payments", label: "Payments", icon: "Wallet", built: false, permission: "payments.view" },
   { href: "/admin/packages", label: "Packages", icon: "Package", built: false, permission: "packages.manage" },
   { href: "/admin/trainers", label: "Trainers", icon: "Dumbbell", built: false, permission: "classes.manage" },

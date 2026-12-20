@@ -8,7 +8,7 @@ import { createTrainingSeed } from "./seed-training";
  * generator keeps the numbers identical across resets.
  */
 
-export const DEMO_STATE_VERSION = 8;
+export const DEMO_STATE_VERSION = 9;
 export const DEMO_MEMBER_ID = "mem-001";
 export const DEMO_EMPLOYEE_ID = "emp-owner";
 
@@ -301,6 +301,10 @@ export function createSeedState(now = new Date()): DemoState {
       { id: "of-1", title: "New member welcome", description: "Sample offer: first week free when you join online. Placeholder until T40 confirms its offers.", code: "WELCOME", validUntil: at(now, 40), audience: "public" },
       { id: "of-2", title: "Free body assessment", description: "Sample offer: one free InBody scan this month. Show your member QR at reception.", validUntil: at(now, 90), audience: "members" },
       { id: "of-3", title: "Bring a friend", description: "Sample offer: refer a friend and get one week free when they join.", code: "T40FRIEND", validUntil: at(now, 30), audience: "members" },
+      { id: "of-4", title: "Student rate", description: "Sample offer: a lower monthly rate for university students with a valid ID.", validUntil: at(now, 120), audience: "public" },
+      { id: "of-p1", title: "Healthy café discount", description: "Sample partner offer: a discount on post-workout meals at a nearby café. Partner to be confirmed by T40.", partner: "Partner café (sample)", validUntil: at(now, 60), audience: "members" },
+      { id: "of-p2", title: "Sportswear store discount", description: "Sample partner offer: member pricing on training gear. Partner to be confirmed by T40.", partner: "Sportswear store (sample)", validUntil: at(now, 60), audience: "members" },
+      { id: "of-p3", title: "Physiotherapy check-up", description: "Sample partner offer: a reduced first assessment at a partner clinic. Partner to be confirmed by T40.", partner: "Physio clinic (sample)", validUntil: at(now, 90), audience: "members" },
     ],
     ...createTrainingSeed(now, members, DEMO_MEMBER_ID, rng(77)),
     activeWorkout: null,

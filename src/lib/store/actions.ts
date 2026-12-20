@@ -109,9 +109,14 @@ export function approveRegistration(regId: string) {
       joinedAt: now(), planId: plan.id, status: "active", membershipEndsAt: ends, goals: [],
       stats: { weightKg: 0, bodyFatPct: 0, streakDays: 0, totalVisits: 0 },
     };
+    // A simulated online payment becomes a real payment record once the member exists.
+    const payments = reg.payment
+      ? [{ id: newId("pay"), memberId, amount: reg.payment.amount, method: reg.payment.method, description: `${plan.name} · online sign-up`, paidAt: reg.payment.paidAt, status: "paid" as const }, ...s.payments]
+      : s.payments;
     return {
       ...s,
       members: [member, ...s.members],
+      payments,
       registrations: s.registrations.map((r) => (r.id === regId ? { ...r, status: "approved", memberId } : r)),
     };
   });

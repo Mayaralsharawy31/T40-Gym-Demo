@@ -150,7 +150,7 @@ export interface Lead {
   source: LeadSource;
   status: LeadStatus;
   createdAt: ISODate;
-  kind?: "trial" | "contact";
+  kind?: "trial" | "contact" | "pt";
   preferredDate?: ISODate;
   note?: string;
 }
@@ -211,6 +211,8 @@ export interface Registration {
   planId: ID;
   startDate: ISODate;
   paymentPreference: "pay-at-gym" | "online";
+  /** Online payments are simulated in the demo: no gateway, no card details. */
+  payment?: { method: "card" | "instapay" | "vodafone-cash"; amount: number; reference: string; paidAt: ISODate };
   status: "pending" | "approved" | "rejected";
   createdAt: ISODate;
   memberId?: ID; // set when approved

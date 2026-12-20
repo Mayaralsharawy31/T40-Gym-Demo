@@ -5,25 +5,9 @@ import { Icon } from "@/components/ui/Icon";
 import { DemoPhoto } from "@/components/shared/DemoPhoto";
 import { SmartLink } from "@/components/shared/SmartLink";
 import { DemoTag } from "@/components/shared/DemoTag";
-import { classes, gym, trainers, weeklyTimetable } from "@/data/gym";
-
-const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-
-function to12h(time: string) {
-  const [h, m] = time.split(":").map(Number);
-  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
-}
-
-/** Weekly schedule for a class, e.g. "Sun · Tue · Thu" + "5:00 PM", from the shared timetable. */
-function scheduleFor(classId: string) {
-  const slots = weeklyTimetable.filter((t) => t.classId === classId).sort((a, b) => a.weekday - b.weekday);
-  const times = [...new Set(slots.map((t) => t.time))];
-  return {
-    days: slots.map((t) => DAY_NAMES[t.weekday]).join(" · "),
-    time: times.length === 1 ? to12h(times[0]) : slots.map((t) => `${DAY_NAMES[t.weekday]} ${to12h(t.time)}`).join(" · "),
-    single: times.length === 1,
-  };
-}
+import { HomeOffers, HomePlans } from "@/components/site/HomeSections";
+import { classes, gym, trainers } from "@/data/gym";
+import { scheduleFor } from "@/lib/schedule";
 
 const signature = [
   { id: "cls-hybridx", title: ["Hybrid", "X"], coaches: "Coach Adam & Coach Lina" },
@@ -33,9 +17,9 @@ const signature = [
 const team = trainers.filter((t) => t.photo).slice(0, 4);
 
 /**
- * Website home: FOUNDATION PREVIEW.
- * Built so far: hero, signature classes, "What's inside" and the team. The full section list is
- * in docs/PAGE-STRUCTURE.md. Photos are illustrative stock images (public/images).
+ * Website home: hero, signature classes, services & facilities, coaches,
+ * membership previews, offers & partners and a closing call to action.
+ * Photos are illustrative stock images (public/images).
  */
 export default function HomePage() {
   return (
@@ -181,6 +165,31 @@ export default function HomePage() {
                 <p className="text-sm text-steel-300">{t.role}</p>
               </SmartLink>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <HomePlans />
+      <HomeOffers />
+
+      {/* CLOSING CTA */}
+      <section className="led-divider relative overflow-hidden bg-ink-950">
+        <DemoPhoto
+          src="/images/strength-back.jpg"
+          alt="Athlete training"
+          overlay={false}
+          labelPosition="top-right"
+          sizes="100vw"
+          className="absolute inset-0 rounded-none border-0"
+          imgClassName="object-center opacity-40"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/80 to-ink-950/40" />
+        <div className="relative mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+          <h2 className="text-display max-w-3xl text-5xl md:text-7xl">Your first session is <span className="text-blue-400 text-glow">on us</span></h2>
+          <p className="mt-5 max-w-lg text-lg text-steel-200">Come see the space, meet a coach and train with us. No commitment.</p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <SmartLink href="/free-trial" className={buttonClasses({ size: "lg" })}>Book a free trial <ArrowRight className="size-4" /></SmartLink>
+            <SmartLink href="/contact" className={buttonClasses({ size: "lg", variant: "outline" })}>Visit us</SmartLink>
           </div>
         </div>
       </section>
