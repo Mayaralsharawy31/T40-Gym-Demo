@@ -164,12 +164,12 @@ export default function HomePage() {
 
           <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
             {team.map((t) => (
-              <SmartLink key={t.id} href="/trainers" className="led-hover group block">
+              <SmartLink key={t.id} href="/trainers" className="group block">
                 <DemoPhoto
                   src={t.photo}
                   alt={t.name}
                   sizes="(max-width: 768px) 50vw, 25vw"
-                  className="aspect-[3/4]"
+                  className="aspect-[3/4] transition-[box-shadow,border-color] duration-300 group-hover:border-blue-400/35 group-hover:shadow-[0_0_0_1px_rgb(111_157_255/0.18),0_0_28px_-6px_rgb(47_107_255/0.35)]"
                   imgClassName="grayscale transition duration-500 group-hover:grayscale-0"
                 >
                   {/* short bio slides up on hover (desktop); hidden on touch screens to keep it clean */}
