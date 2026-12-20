@@ -27,7 +27,7 @@ src/
 │  └─ shared/
 │     ├─ DemoSwitcher.tsx   Presenter bar: jump between interfaces, reset data
 │     ├─ DemoTag.tsx        "DEMO DATA" tag + notice strip for unconfirmed info
-│     └─ DemoPhoto.tsx      Temporary photo placeholder (pass src for a real photo)
+│     └─ DemoPhoto.tsx      Photo slot: illustrative stock photo with label, or placeholder
 ├─ config/navigation.ts     Every route of all three interfaces (built / planned)
 ├─ data/
 │  ├─ gym.ts                Static catalog: gym info, plans, trainers, classes, timetable
@@ -84,3 +84,9 @@ item declares the permission it needs in `config/navigation.ts`.
 
 Placeholder content is flagged with `demo: true` in `src/data/gym.ts` (and `gym.demoFields`).
 Any screen showing such a value must render `<DemoTag />` next to it.
+
+## Photos
+
+Illustrative stock photos live in `public/images` and are linked from data (`GymClass.image`,
+`Trainer.photo`). Always render them through `<DemoPhoto src=... />` so the "Illustrative photo"
+label shows. When official T40 photos arrive, add them and pass `official`.

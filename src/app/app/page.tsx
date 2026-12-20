@@ -5,6 +5,7 @@ import { Bell, CalendarClock, ChevronRight, Flame, QrCode } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Avatar, Badge, Card, Skeleton } from "@/components/ui";
 import { DemoTag } from "@/components/shared/DemoTag";
+import { DemoPhoto } from "@/components/shared/DemoPhoto";
 import { useDemoState } from "@/lib/store/demo-store";
 import { classById, currentMember, memberBookings, planById, trainerById } from "@/lib/store/selectors";
 import { formatDate, formatTime, formatWeekday, initials } from "@/lib/utils";
@@ -85,17 +86,24 @@ export default function MemberHome() {
           <Link href="/app/classes" className="text-xs text-blue-400">Book more</Link>
         </div>
         {next ? (
-          <Card interactive className="flex items-center gap-4 p-4">
-            <div className="grid w-14 shrink-0 place-items-center rounded-xl bg-ink-600 py-2 text-center">
-              <span className="text-[0.65rem] uppercase text-steel-400">{formatWeekday(next.session.startsAt)}</span>
-              <span className="font-display text-2xl font-bold">{new Date(next.session.startsAt).getDate()}</span>
+          <DemoPhoto
+            src={classById(next.session.classId)?.image}
+            alt={classById(next.session.classId)?.name}
+            labelPosition="top-right"
+            className="h-48"
+          >
+            <div className="flex h-full items-end gap-4 p-4">
+              <div className="grid w-14 shrink-0 place-items-center rounded-xl bg-ink-950/70 py-2 text-center backdrop-blur">
+                <span className="text-[0.65rem] uppercase text-steel-300">{formatWeekday(next.session.startsAt)}</span>
+                <span className="font-display text-2xl font-bold">{new Date(next.session.startsAt).getDate()}</span>
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="font-display text-2xl font-bold uppercase leading-none">{classById(next.session.classId)?.name}</p>
+                <p className="mt-1 text-xs text-steel-200">{formatTime(next.session.startsAt)} · {trainerById(next.session.trainerId)?.name} · {next.session.room}</p>
+              </div>
+              <ChevronRight className="size-5 text-steel-200" />
             </div>
-            <div className="min-w-0 flex-1">
-              <p className="font-semibold">{classById(next.session.classId)?.name}</p>
-              <p className="text-xs text-steel-400">{formatTime(next.session.startsAt)} · {trainerById(next.session.trainerId)?.name} · {next.session.room}</p>
-            </div>
-            <ChevronRight className="size-5 text-steel-400" />
-          </Card>
+          </DemoPhoto>
         ) : (
           <Card className="p-4 text-sm text-steel-400">No upcoming bookings.</Card>
         )}

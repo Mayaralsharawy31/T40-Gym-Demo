@@ -99,21 +99,21 @@ export const seedPlans: MembershipPlan[] = [
 ];
 
 export const trainers: Trainer[] = [
-  { id: "tr-omar", name: "Coach Omar", role: "Head Coach · Hybrid X", specialties: ["Hybrid training", "Strength", "Conditioning"], bio: "Leads the Hybrid X program, blending strength and conditioning into high-energy sessions.", yearsExperience: 8, rating: 4.9, initials: "OM", accent: "blue" , ptPricePerSession: 450, demo: true },
-  { id: "tr-farah", name: "Coach Farah", role: "Coach · Hybrid X & Pilates", specialties: ["Pilates", "Core", "Mobility"], bio: "Co-leads Hybrid X and runs Sculpt Pilates with a focus on form and control.", yearsExperience: 6, rating: 4.9, initials: "FA", accent: "white" , ptPricePerSession: 450, demo: true },
-  { id: "tr-karim", name: "Coach Karim", role: "Strength & Hypertrophy", specialties: ["Bodybuilding", "Powerlifting"], bio: "Competitive physique athlete who builds structured hypertrophy programs.", yearsExperience: 10, rating: 4.8, initials: "KA", accent: "steel" , ptPricePerSession: 400, demo: true },
-  { id: "tr-nour", name: "Coach Nour", role: "HIIT & Cardio", specialties: ["HIIT", "Fat loss", "Endurance"], bio: "Brings the energy to every HIIT session and treadmill challenge.", yearsExperience: 5, rating: 4.7, initials: "NO", accent: "blue" , ptPricePerSession: 400, demo: true },
+  { id: "tr-omar", name: "Coach Omar", role: "Head Coach · Hybrid X", specialties: ["Hybrid training", "Strength", "Conditioning"], bio: "Leads the Hybrid X program, blending strength and conditioning into high-energy sessions.", yearsExperience: 8, rating: 4.9, initials: "OM", accent: "blue" , ptPricePerSession: 450, demo: true, photo: "/images/trainer-1.jpg" },
+  { id: "tr-farah", name: "Coach Farah", role: "Coach · Hybrid X & Pilates", specialties: ["Pilates", "Core", "Mobility"], bio: "Co-leads Hybrid X and runs Sculpt Pilates with a focus on form and control.", yearsExperience: 6, rating: 4.9, initials: "FA", accent: "white" , ptPricePerSession: 450, demo: true, photo: "/images/trainer-2.jpg" },
+  { id: "tr-karim", name: "Coach Karim", role: "Strength & Hypertrophy", specialties: ["Bodybuilding", "Powerlifting"], bio: "Competitive physique athlete who builds structured hypertrophy programs.", yearsExperience: 10, rating: 4.8, initials: "KA", accent: "steel" , ptPricePerSession: 400, demo: true, photo: "/images/trainer-3.jpg" },
+  { id: "tr-nour", name: "Coach Nour", role: "HIIT & Cardio", specialties: ["HIIT", "Fat loss", "Endurance"], bio: "Brings the energy to every HIIT session and treadmill challenge.", yearsExperience: 5, rating: 4.7, initials: "NO", accent: "blue" , ptPricePerSession: 400, demo: true, photo: "/images/trainer-4.jpg" },
   { id: "tr-youssef", name: "Coach Youssef", role: "Boxing & Functional", specialties: ["Boxing", "Functional training"], bio: "Former amateur boxer focused on footwork, power and conditioning.", yearsExperience: 7, rating: 4.8, initials: "YO", accent: "steel" , ptPricePerSession: 400, demo: true },
   { id: "tr-salma", name: "Coach Salma", role: "Mobility & Women's Training", specialties: ["Mobility", "Glutes", "Postnatal"], bio: "Designs safe, progressive programs for women at every stage.", yearsExperience: 6, rating: 4.9, initials: "SA", accent: "white" , ptPricePerSession: 400, demo: true },
 ];
 
 export const classes: GymClass[] = [
-  { id: "cls-hybridx", name: "Hybrid X", category: "HIIT", description: "T40's signature class: strength meets conditioning.", durationMin: 60, intensity: "High", trainerIds: ["tr-omar", "tr-farah"] },
-  { id: "cls-pilates", name: "Sculpt Pilates", category: "Pilates", description: "Mat-based pilates to build core strength and control.", durationMin: 50, intensity: "Medium", trainerIds: ["tr-farah", "tr-salma"] },
-  { id: "cls-strength", name: "Strength Lab", category: "Strength", description: "Coached barbell and dumbbell strength session.", durationMin: 60, intensity: "Medium", trainerIds: ["tr-karim"] , demo: true },
-  { id: "cls-hiit", name: "HIIT Burn", category: "Cardio", description: "Fast intervals on treadmills, bikes and the floor.", durationMin: 45, intensity: "High", trainerIds: ["tr-nour"] , demo: true },
-  { id: "cls-boxing", name: "Box Fit", category: "Boxing", description: "Pads, bags and conditioning rounds.", durationMin: 50, intensity: "High", trainerIds: ["tr-youssef"] , demo: true },
-  { id: "cls-mobility", name: "Mobility Flow", category: "Mobility", description: "Stretch, release and recover.", durationMin: 40, intensity: "Low", trainerIds: ["tr-salma"] , demo: true },
+  { id: "cls-hybridx", name: "Hybrid X", category: "HIIT", description: "T40's signature class: strength meets conditioning.", durationMin: 60, intensity: "High", trainerIds: ["tr-omar", "tr-farah"], image: "/images/class-ropes.jpg" },
+  { id: "cls-pilates", name: "Sculpt Pilates", category: "Pilates", description: "Mat-based pilates to build core strength and control.", durationMin: 50, intensity: "Medium", trainerIds: ["tr-farah", "tr-salma"], image: "/images/class-mobility.jpg" },
+  { id: "cls-strength", name: "Strength Lab", category: "Strength", description: "Coached barbell and dumbbell strength session.", durationMin: 60, intensity: "Medium", trainerIds: ["tr-karim"] , demo: true, image: "/images/class-barbell.jpg" },
+  { id: "cls-hiit", name: "HIIT Burn", category: "Cardio", description: "Fast intervals on treadmills, bikes and the floor.", durationMin: 45, intensity: "High", trainerIds: ["tr-nour"] , demo: true, image: "/images/facility-cardio.jpg" },
+  { id: "cls-boxing", name: "Box Fit", category: "Boxing", description: "Pads, bags and conditioning rounds.", durationMin: 50, intensity: "High", trainerIds: ["tr-youssef"] , demo: true, image: "/images/trial-chalk.jpg" },
+  { id: "cls-mobility", name: "Mobility Flow", category: "Mobility", description: "Stretch, release and recover.", durationMin: 40, intensity: "Low", trainerIds: ["tr-salma"] , demo: true, image: "/images/class-functional.jpg" },
 ];
 
 /**

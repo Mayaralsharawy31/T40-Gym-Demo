@@ -27,7 +27,7 @@ export function DemoNotice({ className }: { className?: string }) {
     <div className={cn("flex items-center justify-center gap-2 bg-amber-400/10 px-4 py-1.5 text-center text-[0.7rem] text-amber-400", className)}>
       <FlaskConical className="size-3.5 shrink-0" />
       <span>
-        Demo preview. Items marked <strong>DEMO DATA</strong> and all photos are placeholders until confirmed by T40.
+        Demo preview. Items marked <strong>DEMO DATA</strong> are placeholders until confirmed by T40. Photos are illustrative and do not show T40&apos;s facility.
       </span>
     </div>
   );

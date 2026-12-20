@@ -87,13 +87,13 @@ export default function DesignSystemPage() {
         </section>
 
         <section className="space-y-6">
-          <h2 className="text-eyebrow">Demo data & temporary photos</h2>
+          <h2 className="text-eyebrow">Demo data & illustrative photos</h2>
           <DemoNotice className="rounded-xl" />
           <p className="flex items-center gap-3 text-sm text-steel-300">Package price EGP 2,200 <DemoTag /></p>
           <div className="grid grid-cols-3 gap-3">
-            <DemoPhoto label="Strength floor" className="aspect-[4/3]" />
-            <DemoPhoto label="Hybrid X class" tone="warm" className="aspect-[4/3]" />
-            <DemoPhoto label="Cardio deck" tone="steel" className="aspect-[4/3]" />
+            <DemoPhoto src="/images/facility-dumbbells.jpg" alt="Dumbbell rack" className="aspect-[4/3]" />
+            <DemoPhoto src="/images/class-barbell.jpg" alt="Barbell training" className="aspect-[4/3]" />
+            <DemoPhoto label="Empty slot" className="aspect-[4/3]" />
           </div>
         </section>
 

@@ -8,7 +8,7 @@ what we will demo live to management.
 
 **Decisions so far**
 - English only for now. Arabic (right-to-left) can be added later if the client asks.
-- Temporary branding and photos until the official ones arrive (`DemoPhoto` placeholders, typeset `Logo`).
+- Temporary branding until the official logo arrives (typeset `Logo`). Photos: illustrative stock gym photos from `public/images`, each labelled "Illustrative photo" and explained in the top strip as not showing T40's facility.
 - Every unconfirmed business detail is labelled **DEMO DATA** on screen (see "Demo data policy" below).
 - Remaining pages are on hold until the current visual design is approved.
 
@@ -84,7 +84,7 @@ Also built: `/design` ✅, the design-system reference (not part of the client d
 - Everything else is placeholder and flagged in code with `demo: true` (or `gym.demoFields`),
   and on screen with the amber **DEMO DATA** tag: package prices, coach details, other classes and times,
   phone, email, hours, extra stats, staff names.
-- A strip at the top of the website and dashboard explains the tag. All photos show a "Temporary photo" label.
+- A strip at the top of the website and dashboard explains the tag and states that photos are illustrative. Every photo carries an "Illustrative photo" label until replaced by official T40 photos (`<DemoPhoto official />`).
 - Members, bookings, payments and leads are obviously fictional sample records for the demo.
 
 ## Development plan (proposed order)

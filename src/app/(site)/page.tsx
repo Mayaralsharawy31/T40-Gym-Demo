@@ -1,5 +1,4 @@
-import { ArrowRight, Play } from "lucide-react";
-import { Logo } from "@/components/brand/Logo";
+import { ArrowRight } from "lucide-react";
 import { ButtonLink, Card } from "@/components/ui";
 import { Icon } from "@/components/ui/Icon";
 import { gym } from "@/data/gym";
@@ -8,37 +7,43 @@ import { DemoTag } from "@/components/shared/DemoTag";
 
 /**
  * Website home: FOUNDATION PREVIEW.
- * Only the hero and amenities are built to show the visual direction.
+ * Only the hero, photo strip and amenities are built to show the visual direction.
+ * Photos are illustrative stock images (public/images), labelled as such.
  * The full section list is in docs/PAGE-STRUCTURE.md.
  */
 export default function HomePage() {
   return (
     <>
-      <section className="bg-industrial relative overflow-hidden">
+      <section className="relative overflow-hidden bg-ink-950">
+        {/* Full-bleed illustrative photo, faded into the page on the left */}
+        <DemoPhoto
+          src="/images/hero-deadlift.jpg"
+          alt="Athlete preparing a barbell deadlift"
+          label="Not T40's facility"
+          overlay={false}
+          priority
+          labelPosition="top-right"
+          className="absolute inset-0 rounded-none border-0 md:left-[42%]"
+          imgClassName="object-[60%_center]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/10 md:via-ink-950/60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-ink-950/40" />
         <div className="led-line absolute inset-x-0 top-24 opacity-40" />
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:grid-cols-[1.2fr_1fr] md:px-8 md:py-32">
-          <div className="animate-fade-up">
+        <div className="relative mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-40">
+          <div className="max-w-2xl animate-fade-up">
             <p className="text-eyebrow mb-6">{gym.address.area} · {gym.address.city}</p>
             <h1 className="text-display text-6xl md:text-8xl">
               Accentuate <br />
               your <span className="text-blue-400 text-glow">uniqueness</span>
             </h1>
-            <p className="mt-6 max-w-lg text-lg text-steel-300">{gym.motto} Open gym, signature classes and expert coaching under one roof.</p>
+            <p className="mt-6 max-w-lg text-lg text-steel-200">{gym.motto} Open gym, signature classes and expert coaching under one roof.</p>
             <div className="mt-10 flex flex-wrap gap-3">
-              <ButtonLink href="/#trial" size="lg" icon={<ArrowRight className="size-4" />}>Book a free trial</ButtonLink>
-              <ButtonLink href="/membership" size="lg" variant="outline">View memberships</ButtonLink>
+              <ButtonLink href="/free-trial" size="lg" icon={<ArrowRight className="size-4" />}>Book a free trial</ButtonLink>
+              <ButtonLink href="/join" size="lg" variant="outline">Join online</ButtonLink>
             </div>
           </div>
-          <DemoPhoto label="Arena entrance / logo wall" className="hidden aspect-[4/5] md:block">
-            <div className="grid h-full place-items-center">
-              <Logo size="xl" glow />
-            </div>
-            <div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-full bg-black/50 px-4 py-2 text-sm backdrop-blur">
-              <Play className="size-4 fill-blue-400 text-blue-400" /> Tour the arena
-            </div>
-          </DemoPhoto>
         </div>
-        <div className="mx-auto grid max-w-7xl grid-cols-2 border-t border-line md:grid-cols-4">
+        <div className="relative mx-auto grid max-w-7xl grid-cols-2 border-t border-line bg-ink-950/60 backdrop-blur md:grid-cols-4">
           {gym.stats.map((s) => (
             <div key={s.label} className="border-line px-5 py-8 md:px-8 [&:not(:last-child)]:border-r">
               <div className="flex items-center gap-2 font-display text-4xl font-bold">{s.value}{s.demo && <DemoTag />}</div>
@@ -49,10 +54,10 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-5 pt-24 md:grid-cols-4 md:px-8">
-        <DemoPhoto label="Strength floor" className="aspect-[3/4]" />
-        <DemoPhoto label="Hybrid X class" tone="warm" className="aspect-[3/4] md:translate-y-8" />
-        <DemoPhoto label="Cardio deck" tone="steel" className="aspect-[3/4]" />
-        <DemoPhoto label="Coaching team" className="aspect-[3/4] md:translate-y-8" />
+        <DemoPhoto src="/images/facility-hall.jpg" alt="Industrial training hall with racks and benches" className="aspect-[3/4]" />
+        <DemoPhoto src="/images/class-ropes.jpg" alt="Battle rope conditioning" className="aspect-[3/4] md:translate-y-8" />
+        <DemoPhoto src="/images/facility-cardio.jpg" alt="Row of treadmills in a cardio zone" className="aspect-[3/4]" />
+        <DemoPhoto src="/images/strength-back.jpg" alt="Athlete doing pull-ups" className="aspect-[3/4] md:translate-y-8" />
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-24 md:px-8">

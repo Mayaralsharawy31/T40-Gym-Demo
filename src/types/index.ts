@@ -59,6 +59,8 @@ export interface Trainer {
   /** true = details are placeholders. Only the names Coach Omar & Coach Farah are confirmed (Instagram). */
   demo?: boolean;
   ptPricePerSession: number;
+  /** Illustrative stock photo from /public/images (not the real coach). */
+  photo?: string;
 }
 
 export type ClassCategory = "HIIT" | "Strength" | "Pilates" | "Cardio" | "Mobility" | "Boxing";
@@ -74,6 +76,8 @@ export interface GymClass {
   intensity: Intensity;
   trainerIds: ID[];
   demo?: boolean;
+  /** Illustrative stock photo from /public/images. */
+  image?: string;
 }
 
 /** A concrete, bookable occurrence of a class. */
