@@ -35,13 +35,13 @@ export const siteFlows: NavItem[] = [
 
 export const appNav: NavItem[] = [
   { href: "/app", label: "Home", icon: "Home", built: true, tab: true },
-  { href: "/app/book", label: "Book", icon: "CalendarPlus", built: false, tab: true },
+  // One tab for the timetable, booking and "my bookings" (upcoming + previous)
+  { href: "/app/classes", label: "Classes", icon: "CalendarDays", built: false, tab: true },
+  { href: "/app/training", label: "Training", icon: "Dumbbell", built: true, tab: true },
   { href: "/app/check-in", label: "Check in", icon: "QrCode", built: false, tab: true },
-  { href: "/app/bookings", label: "Bookings", icon: "CalendarDays", built: false, tab: true },
   { href: "/app/profile", label: "Profile", icon: "User", built: false, tab: true },
   { href: "/app/membership", label: "Membership", icon: "BadgeCheck", built: false },
   { href: "/app/personal-training", label: "Personal training", icon: "UserCheck", built: false },
-  { href: "/app/progress", label: "Progress", icon: "Activity", built: false },
   { href: "/app/payments", label: "Payments", icon: "Wallet", built: false },
   { href: "/app/offers", label: "Member offers", icon: "Tag", built: false },
   { href: "/app/notifications", label: "Notifications", icon: "Bell", built: false },
@@ -54,6 +54,7 @@ export const adminNav: NavItem[] = [
   { href: "/admin/check-ins", label: "Check-ins", icon: "ScanLine", built: false, permission: "checkins.manage" },
   { href: "/admin/classes", label: "Classes", icon: "CalendarDays", built: false, permission: "classes.manage" },
   { href: "/admin/personal-training", label: "Personal training", icon: "UserCheck", built: false, permission: "pt.manage" },
+  { href: "/admin/training", label: "Training plans", icon: "Dumbbell", built: true, permission: "pt.manage" },
   { href: "/admin/leads", label: "Leads", icon: "Inbox", built: false, permission: "leads.manage" },
   { href: "/admin/payments", label: "Payments", icon: "Wallet", built: false, permission: "payments.view" },
   { href: "/admin/packages", label: "Packages", icon: "Package", built: false, permission: "packages.manage" },

@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils";
 /** Minimal sticky bottom navigation: five equal tabs, icon + label, blue when active. */
 export function AppTabBar() {
   const pathname = usePathname();
+  // The workout logger is a focused, full-screen flow with its own bottom bar.
+  if (pathname.startsWith("/app/training/workout")) return null;
   return (
     <nav aria-label="Member app" className="sticky bottom-0 z-30 border-t border-hairline bg-white/90 pb-6 pt-1.5 backdrop-blur-xl md:pb-4">
       <ul className="flex">

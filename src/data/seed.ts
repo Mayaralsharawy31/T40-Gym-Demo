@@ -1,5 +1,6 @@
 import type { Booking, CheckIn, ClassSession, DemoState, Employee, Lead, Member, MembershipRequest, Payment, PTBooking, Registration, Role } from "@/types";
 import { seedPlans as plans, trainers, weeklyTimetable } from "./gym";
+import { createTrainingSeed } from "./seed-training";
 
 /**
  * Builds the initial demo state. Dates are generated relative to "now", so the
@@ -7,7 +8,7 @@ import { seedPlans as plans, trainers, weeklyTimetable } from "./gym";
  * generator keeps the numbers identical across resets.
  */
 
-export const DEMO_STATE_VERSION = 5;
+export const DEMO_STATE_VERSION = 8;
 export const DEMO_MEMBER_ID = "mem-001";
 export const DEMO_EMPLOYEE_ID = "emp-owner";
 
@@ -301,18 +302,7 @@ export function createSeedState(now = new Date()): DemoState {
       { id: "of-2", title: "Free body assessment", description: "Sample offer: one free InBody scan this month. Show your member QR at reception.", validUntil: at(now, 90), audience: "members" },
       { id: "of-3", title: "Bring a friend", description: "Sample offer: refer a friend and get one week free when they join.", code: "T40FRIEND", validUntil: at(now, 30), audience: "members" },
     ],
-    workoutPlans: [
-      {
-        id: "wp-1",
-        memberId: DEMO_MEMBER_ID,
-        title: "Lean Strength · Phase 2",
-        assignedBy: "tr-lina",
-        days: [
-          { day: "Day A", focus: "Lower body", exercises: [{ name: "Back squat", sets: 4, reps: "8" }, { name: "Romanian deadlift", sets: 3, reps: "10" }, { name: "Walking lunges", sets: 3, reps: "12 / leg" }, { name: "Hip thrust", sets: 3, reps: "12" }] },
-          { day: "Day B", focus: "Upper body", exercises: [{ name: "Incline DB press", sets: 4, reps: "10" }, { name: "Lat pulldown", sets: 4, reps: "10" }, { name: "Seated row", sets: 3, reps: "12" }, { name: "Lateral raise", sets: 3, reps: "15" }] },
-          { day: "Day C", focus: "Core & conditioning", exercises: [{ name: "Plank", sets: 3, reps: "45s" }, { name: "Kettlebell swing", sets: 4, reps: "15" }, { name: "Cable crunch", sets: 3, reps: "15" }, { name: "Row machine", sets: 1, reps: "10 min" }] },
-        ],
-      },
-    ],
+    ...createTrainingSeed(now, members, DEMO_MEMBER_ID, rng(77)),
+    activeWorkout: null,
   };
 }

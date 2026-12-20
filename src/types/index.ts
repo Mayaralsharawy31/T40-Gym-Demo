@@ -252,12 +252,95 @@ export interface Employee {
   initials: string;
 }
 
-export interface WorkoutPlan {
+/* ---------------------------------------------------------------------------
+ * Training: exercise library, routines, trainer plans and workout logs
+ * ------------------------------------------------------------------------- */
+
+export type MuscleGroup = "Legs" | "Glutes" | "Chest" | "Back" | "Shoulders" | "Arms" | "Core" | "Full body" | "Cardio";
+export type Equipment = "Barbell" | "Dumbbell" | "Machine" | "Cable" | "Kettlebell" | "Bodyweight";
+
+/** How a set is measured: weight × reps, reps only (optional added weight), or seconds. */
+export type ExerciseKind = "weight" | "bodyweight" | "time";
+
+export interface Exercise {
+  id: ID;
+  name: string;
+  muscle: MuscleGroup;
+  secondary?: MuscleGroup[];
+  equipment: Equipment;
+  kind: ExerciseKind;
+  cues: string[];
+}
+
+export interface RoutineExercise {
+  exerciseId: ID;
+  sets: number;
+  reps: string; // target, e.g. "8" or "8-10" (seconds for timed exercises)
+  restSec: number;
+  note?: string;
+}
+
+/** A reusable workout. Members build their own; trainers assign them inside a plan. */
+export interface Routine {
   id: ID;
   memberId: ID;
+  name: string;
+  focus?: string;
+  source: "member" | "trainer";
+  trainerId?: ID;
+  planId?: ID;
+  exercises: RoutineExercise[];
+  createdAt: ISODate;
+  updatedAt: ISODate;
+}
+
+/** A trainer-assigned program, made of routines. */
+export interface TrainingPlan {
+  id: ID;
+  memberId: ID;
+  trainerId: ID;
   title: string;
-  assignedBy: ID; // trainer id
-  days: { day: string; focus: string; exercises: { name: string; sets: number; reps: string }[] }[];
+  goal: string;
+  weeks: number;
+  startsAt: ISODate;
+  note?: string;
+  status: "active" | "completed";
+}
+
+export interface LoggedSet {
+  reps: number | null; // seconds for timed exercises
+  weight: number | null; // kg; null = bodyweight
+  done: boolean;
+}
+
+export interface LoggedExercise {
+  exerciseId: ID;
+  restSec: number;
+  target?: string;
+  sets: LoggedSet[];
+}
+
+export interface WorkoutLog {
+  id: ID;
+  memberId: ID;
+  name: string;
+  routineId?: ID;
+  planId?: ID;
+  startedAt: ISODate;
+  finishedAt?: ISODate;
+  exercises: LoggedExercise[];
+  note?: string;
+  /** Shared with the member's trainer (visible in the dashboard). */
+  shared: boolean;
+  review?: { trainerId: ID; comment: string; at: ISODate };
+  /** Exercise ids where this session set a personal record. */
+  prs?: ID[];
+}
+
+/** The workout in progress in the member app, with its rest timer. */
+export interface ActiveWorkout {
+  log: WorkoutLog;
+  rest?: { endsAt: ISODate; seconds: number; exerciseId: ID };
 }
 
 /** Everything persisted in localStorage. */
@@ -279,5 +362,8 @@ export interface DemoState {
   leads: Lead[];
   announcements: Announcement[];
   offers: Offer[];
-  workoutPlans: WorkoutPlan[];
+  routines: Routine[];
+  trainingPlans: TrainingPlan[];
+  workoutLogs: WorkoutLog[];
+  activeWorkout: ActiveWorkout | null;
 }

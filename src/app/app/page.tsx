@@ -1,12 +1,15 @@
 "use client";
 
 import { useMemo } from "react";
-import { Bell, CalendarPlus, Check, ChevronRight, Flame, QrCode, RefreshCw, UserCheck } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Bell, CalendarPlus, Check, ChevronRight, Flame, Play, QrCode, RefreshCw, UserCheck } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { DemoPhoto } from "@/components/shared/DemoPhoto";
 import { SmartLink } from "@/components/shared/SmartLink";
 import { toast } from "@/components/shared/Toaster";
 import { bookSession, cancelBooking } from "@/lib/store/actions";
+import { startWorkout } from "@/lib/store/training-actions";
+import { nextPlanRoutine } from "@/lib/store/training-selectors";
 import { useDemoState } from "@/lib/store/demo-store";
 import {
   classById, currentMember, isBookedBy, memberOffers, planById, spotsLeft, trainerById, upcomingSessions, weeklyAttendance,
@@ -14,7 +17,7 @@ import {
 import { cn, formatDate, formatTime, formatWeekday, initials } from "@/lib/utils";
 
 const shortcuts = [
-  { href: "/app/book", label: "Book class", icon: CalendarPlus },
+  { href: "/app/classes", label: "Book class", icon: CalendarPlus },
   { href: "/app/personal-training", label: "Book PT", icon: UserCheck },
   { href: "/app/membership", label: "Renew", icon: RefreshCw },
 ];
@@ -41,6 +44,7 @@ function SectionTitle({ title, href, link }: { title: string; href?: string; lin
 /** Member app home (light theme). Reads and writes the shared store. */
 export default function MemberHome() {
   const state = useDemoState();
+  const router = useRouter();
   const upcoming = useMemo(() => (state ? upcomingSessions(state).slice(0, 6) : []), [state]);
 
   if (!state) {
@@ -59,6 +63,9 @@ export default function MemberHome() {
   const week = weeklyAttendance(state);
   const visitsThisWeek = week.filter((d) => d.visited).length;
   const offers = memberOffers(state).filter((o) => o.audience === "members");
+  const active = state.activeWorkout;
+  const next = nextPlanRoutine(state);
+  const coach = next?.trainerId ? trainerById(next.trainerId) : undefined;
 
   return (
     <div className="pb-10 pt-14 md:pt-9">
@@ -119,6 +126,25 @@ export default function MemberHome() {
         ))}
       </nav>
 
+      {/* Start workout: one compact row */}
+      <div className="px-5 pt-3">
+        <button
+          onClick={() => { if (!active) startWorkout(next?.id); router.push("/app/training/workout"); }}
+          className="flex w-full items-center gap-3 rounded-xl border border-hairline bg-white px-3.5 py-3 text-left transition-colors hover:border-blue-500/40"
+        >
+          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-blue-600 text-white">
+            <Play className="size-4 translate-x-px fill-current" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-semibold text-graphite">{active ? "Resume workout" : "Start workout"}</span>
+            <span className="block truncate text-xs text-slate">
+              {active ? active.log.name : next ? `Next: ${next.name}${coach ? ` · from ${coach.name}` : ""}` : "Empty workout"}
+            </span>
+          </span>
+          <ChevronRight className="size-4 shrink-0 text-slate/50" />
+        </button>
+      </div>
+
       {/* This week: calendar strip, sitting directly on the page */}
       <section className="mt-8">
         <SectionTitle title="This week" />
@@ -152,7 +178,7 @@ export default function MemberHome() {
 
       {/* Upcoming classes: photographic previews */}
       <section className="mt-9">
-        <SectionTitle title="Upcoming classes" href="/app/book" link="See all" />
+        <SectionTitle title="Upcoming classes" href="/app/classes" link="See all" />
         <div className="no-scrollbar flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5 pb-1">
           {upcoming.map((session) => {
             const cls = classById(session.classId);
