@@ -32,7 +32,7 @@ export function ClassSchedule() {
   const onDay = (i: number) =>
     state ? state.sessions.filter((s) => dayKey(new Date(s.startsAt)) === dayKey(days[i]) && new Date(s.startsAt) > new Date()) : [];
   // Open on the first day that still has classes (late in the evening, "today" is often over).
-  const day = chosenDay ?? Math.max(0, days.findIndex((_, i) => onDay(i).length > 0));
+  const day = chosenDay ?? (state ? Math.max(0, days.findIndex((_, i) => onDay(i).length > 0)) : -1);
   const list = state
     ? onDay(day)
         .filter((s) => cat === "All" || classById(s.classId)?.category === cat)
@@ -43,13 +43,8 @@ export function ClassSchedule() {
     <>
       <section className="led-divider bg-ink-900">
         <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-display text-4xl md:text-5xl">This week</h2>
-            <p className="text-sm text-steel-400">Times, coaches and capacity are sample data<DemoTag /></p>
-          </div>
-
           {/* Day picker */}
-          <div className="no-scrollbar -mx-5 mt-8 flex gap-2 overflow-x-auto px-5 md:mx-0 md:px-0">
+          <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:px-0">
             {days.map((d, i) => (
               <button
                 key={i}
@@ -80,8 +75,10 @@ export function ClassSchedule() {
             ))}
           </div>
 
+          <p className="mt-5 text-xs text-steel-400">Times, coaches and capacity are sample data<DemoTag /></p>
+
           {/* Sessions */}
-          <div className="mt-8 divide-y divide-line border-y border-line">
+          <div className="mt-3 divide-y divide-line border-y border-line">
             {!state && Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-20 animate-pulse bg-ink-800/40" />)}
             {state && list.length === 0 && (
               <p className="py-12 text-center text-steel-400">No {cat === "All" ? "" : `${cat} `}classes left on this day. Try another day.</p>

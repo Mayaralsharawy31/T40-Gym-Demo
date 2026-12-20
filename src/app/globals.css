@@ -112,6 +112,14 @@
     height: 1px;
     background: linear-gradient(90deg, transparent, rgb(169 200 255 / 0.55), transparent);
   }
+  /* Internal pages: the first section continues straight from the compact title,
+     with no divider and only a small gap. */
+  .page-intro + section::before {
+    display: none;
+  }
+  .page-intro + section > div {
+    padding-top: 2rem;
+  }
   /* Cards get a really soft blue glow around the whole border on hover (CSS only) */
   .led-hover {
     border-radius: var(--radius-card, 1.25rem);

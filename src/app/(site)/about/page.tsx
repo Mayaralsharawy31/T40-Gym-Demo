@@ -29,7 +29,6 @@ export default function AboutPage() {
         eyebrow="About T40"
         title={<>More than <span className="text-blue-400">a gym</span></>}
         lead={`${gym.name} is a premium training space in ${gym.address.area}, Alexandria, built around great equipment, expert coaching and a close community.`}
-        photo={{ src: "/images/facility-hall.jpg", alt: "Gym training floor" }}
       />
 
       {/* Values */}

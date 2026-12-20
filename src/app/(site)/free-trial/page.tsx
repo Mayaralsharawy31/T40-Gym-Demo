@@ -11,7 +11,6 @@ export default function FreeTrialPage() {
         eyebrow="Free trial"
         title={<>Your first session is <span className="text-blue-400">on us</span></>}
         lead="Pick what you'd like to try and when. A coach will show you around and help you get started."
-        photo={{ src: "/images/trial-chalk.jpg", alt: "Athlete chalking hands before training" }}
       />
       <TrialForm />
     </>

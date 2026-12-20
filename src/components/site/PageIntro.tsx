@@ -1,46 +1,29 @@
 import type { ReactNode } from "react";
-import { DemoPhoto } from "@/components/shared/DemoPhoto";
 import { cn } from "@/lib/utils";
 
-/** Compact header for website subpages: eyebrow, condensed title, one lead line, optional photo. */
+/**
+ * Compact title for internal website pages: eyebrow, title and one short line.
+ * Only the homepage has a cinematic hero; here the page's main content follows
+ * straight away in the same layout (see `.page-intro + section` in globals.css).
+ */
 export function PageIntro({
   eyebrow,
   title,
   lead,
-  photo,
   children,
 }: {
   eyebrow: string;
   title: ReactNode;
   lead?: string;
-  photo?: { src: string; alt: string };
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-ink-950">
-      {photo && (
-        <>
-          <DemoPhoto
-            src={photo.src}
-            alt={photo.alt}
-            overlay={false}
-            priority
-            labelPosition="top-right"
-            sizes="(max-width: 768px) 100vw, 55vw"
-            className="absolute inset-0 rounded-none border-0 md:left-[45%]"
-            imgClassName="object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/90 to-ink-950/30 md:via-ink-950/70" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-transparent" />
-        </>
-      )}
-      <div className={cn("relative mx-auto max-w-7xl px-5 md:px-8", photo ? "py-20 md:py-28" : "py-16 md:py-20")}>
-        <div className="max-w-2xl animate-fade-up">
-          <p className="text-eyebrow mb-4 flex items-center gap-3"><span className="h-px w-8 bg-blue-500" />{eyebrow}</p>
-          <h1 className="text-display text-5xl md:text-7xl">{title}</h1>
-          {lead && <p className="mt-5 max-w-xl text-lg leading-relaxed text-steel-200">{lead}</p>}
-          {children}
-        </div>
+    <section className="page-intro bg-ink-900">
+      <div className="mx-auto max-w-7xl px-5 pt-10 md:px-8 md:pt-14">
+        <p className="text-eyebrow mb-3 flex items-center gap-3"><span className="h-px w-8 bg-blue-500" />{eyebrow}</p>
+        <h1 className="text-display text-4xl md:text-6xl">{title}</h1>
+        {lead && <p className="mt-3 max-w-2xl leading-relaxed text-steel-300 md:text-lg">{lead}</p>}
+        {children}
       </div>
     </section>
   );
