@@ -27,7 +27,7 @@ Audience: prospective members. Goal: show the premium experience and turn visito
 | `/membership` ⬜ | Membership | Active packages, comparison table, FAQ, "Join online" CTA | Packages come from **Packages** in the dashboard |
 | `/free-trial` 🆕 ⬜ | Free trial booking | Pick interest (open gym / class / PT), date & time slot, contact details, confirmation screen | Creates a trial lead → **Leads** in dashboard |
 | `/join` 🆕 ⬜ | Online membership registration | 3 steps: choose package → personal details → start date & payment preference (pay at gym / online, simulated) → confirmation | Creates a registration → **Requests** in dashboard; approving it creates the member |
-| `/offers` ⬜ | Offers | Public offers (ASC partner deal, bring-a-friend) | Offers posted in dashboard appear here |
+| `/offers` ⬜ | Offers | Public offers (sample offers until T40 confirms real ones) | Offers posted in dashboard appear here |
 | `/contact` ⬜ | Contact | Address, hours, map, WhatsApp/call buttons, contact form | Contact form → **Leads** |
 
 ## 2. Member app (`/app`), mobile-first
@@ -45,7 +45,7 @@ Bottom tabs: Home · Book · Check in · Bookings · Profile.
 | `/app/check-in` ⬜ | Check-in QR | Large QR pass + "Simulate scan" button | Check-in → **Check-ins** in dashboard |
 | `/app/membership` 🆕 ⬜ | Membership details | Package, start/end dates, days left, freeze days used, included benefits; **Renew** (choose package) and **Request freeze** (start date, days, reason); request history with status | Requests → **Requests** in dashboard; approval updates the card here |
 | `/app/payments` 🆕 ⬜ | Payment history | Transactions with amount, method, status, receipt view | Payments recorded in dashboard appear here |
-| `/app/offers` 🆕 ⬜ | Exclusive member offers | Members-only offers (Nutrition Clinic 20%, bring a friend), code / QR to redeem | Offers created in dashboard for "members" appear here |
+| `/app/offers` 🆕 ⬜ | Exclusive member offers | Members-only offers (sample offers until T40 confirms real ones), code / QR to redeem | Offers created in dashboard for "members" appear here |
 | `/app/progress` ⬜ | Progress | Weight / body-fat chart, InBody history, streak calendar, coach workout plan | |
 | `/app/profile` ⬜ | Profile | Personal info, links to Membership, Payments, Offers, Progress, Notifications, settings | |
 | `/app/notifications` ⬜ | Notifications | Booking reminders, request approved/rejected, renewal warning, announcements | |
@@ -79,8 +79,8 @@ Also built: `/design` ✅, the design-system reference (not part of the client d
 ## Demo data policy
 
 - Confirmed from @t40_gym Instagram: name, tagline, motto, address, map link, 13.8K community,
-  Hybrid X (Sun/Tue/Thu 5 PM, sample coaches), Sculpt Pilates, Open Gym, Nutrition Clinic 20% member discount,
-  ASC sporting club offer (2 free visits, 25% off Open Gym monthly).
+  Hybrid X (Sun/Tue/Thu 5 PM, sample coaches), Sculpt Pilates, Open Gym, Nutrition Clinic. Real discounts and partner deals (e.g. Nutrition Clinic member discount,
+  sporting club partner offer) are intentionally NOT shown until Mayar approves; all offers are samples.
 - Everything else is placeholder and flagged in code with `demo: true` (or `gym.demoFields`),
   and on screen with the amber **DEMO DATA** tag: package prices, coach details, other classes and times,
   phone, email, hours, extra stats, staff names.

@@ -7,7 +7,7 @@ import { seedPlans as plans, trainers, weeklyTimetable } from "./gym";
  * generator keeps the numbers identical across resets.
  */
 
-export const DEMO_STATE_VERSION = 4;
+export const DEMO_STATE_VERSION = 5;
 export const DEMO_MEMBER_ID = "mem-001";
 export const DEMO_EMPLOYEE_ID = "emp-owner";
 
@@ -189,7 +189,7 @@ function buildLeads(now: Date): Lead[] {
     { id: "lead-1", name: "Mohamed Samy", phone: "+20 122 555 0101", interest: "Free trial · Open Gym", source: "website", kind: "trial", status: "new", preferredDate: at(now, 1, "19:00"), createdAt: at(now, 0, "08:15") },
     { id: "lead-2", name: "Reem Hosny", phone: "+20 111 555 0144", email: "reem@example.com", interest: "Sculpt Pilates", source: "instagram", status: "contacted", createdAt: at(now, -1, "19:40") },
     { id: "lead-3", name: "Amr Galal", phone: "+20 100 555 0177", interest: "Personal training", source: "referral", status: "trial-booked", createdAt: at(now, -2, "13:05"), preferredDate: at(now, 1, "18:00") },
-    { id: "lead-4", name: "Sara Mounir", phone: "+20 127 555 0190", interest: "ASC partner offer", source: "partner", status: "new", createdAt: at(now, -2, "10:30") },
+    { id: "lead-4", name: "Sara Mounir", phone: "+20 127 555 0190", interest: "New member offer", source: "instagram", status: "new", createdAt: at(now, -2, "10:30") },
     { id: "lead-5", name: "Khaled Fouad", phone: "+20 106 555 0122", interest: "Hybrid X", source: "walk-in", status: "converted", createdAt: at(now, -6, "17:20") },
     { id: "lead-6", name: "Mai Ezzat", phone: "+20 115 555 0133", interest: "Nutrition Clinic", source: "website", kind: "contact", status: "lost", createdAt: at(now, -9, "11:00") },
   ];
@@ -297,9 +297,9 @@ export function createSeedState(now = new Date()): DemoState {
       { id: "an-2", title: "Cold weather? Stay active.", body: "A little workout can turn your whole day around. Your body will thank you.", createdAt: at(now, -4) },
     ],
     offers: [
-      { id: "of-1", title: "Sporting Club members welcome", description: "2 free visits per member and 25% off the monthly Open Gym membership. Bring your club ID card.", partner: "ASC", code: "ASC25", validUntil: at(now, 40), audience: "public" },
-      { id: "of-2", title: "20% off at the Nutrition Clinic", description: "Exclusive to T40 members. Show your member QR at the clinic.", validUntil: at(now, 90), audience: "members" },
-      { id: "of-3", title: "Bring a friend", description: "Refer a friend and get one week free when they join.", code: "T40FRIEND", validUntil: at(now, 30), audience: "members" },
+      { id: "of-1", title: "New member welcome", description: "Sample offer: first week free when you join online. Placeholder until T40 confirms its offers.", code: "WELCOME", validUntil: at(now, 40), audience: "public" },
+      { id: "of-2", title: "Free body assessment", description: "Sample offer: one free InBody scan this month. Show your member QR at reception.", validUntil: at(now, 90), audience: "members" },
+      { id: "of-3", title: "Bring a friend", description: "Sample offer: refer a friend and get one week free when they join.", code: "T40FRIEND", validUntil: at(now, 30), audience: "members" },
     ],
     workoutPlans: [
       {
