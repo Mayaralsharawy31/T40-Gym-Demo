@@ -54,7 +54,6 @@ export default function HomePage() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/10 md:via-ink-950/60" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-ink-950/40" />
-        <div className="led-line absolute inset-x-0 top-24 opacity-40" />
         <div className="relative mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-40">
           <div className="max-w-2xl animate-fade-up">
             <p className="text-eyebrow mb-6">{gym.address.area} · {gym.address.city}</p>

@@ -34,6 +34,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
             </SmartLink>
           </div>
         </div>
+        {/* LED strip along the header's bottom edge, like the gym's wall lighting */}
+        <div className="led-line absolute inset-x-0 -bottom-px opacity-60" />
       </header>
 
       <main className="flex-1">{children}</main>
