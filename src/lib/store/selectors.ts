@@ -75,3 +75,18 @@ export const hasPermission = (s: DemoState, permission: Permission, employeeId =
 export const pendingRequests = (s: DemoState) => s.requests.filter((r) => r.status === "pending");
 export const pendingRegistrations = (s: DemoState) => s.registrations.filter((r) => r.status === "pending");
 export const ptRequests = (s: DemoState) => s.ptBookings.filter((b) => b.status === "requested");
+
+/** Check-ins per day for the current week (Sat → Fri, the Egyptian week), for the member home. */
+export const weeklyAttendance = (s: DemoState, memberId = s.currentMemberId, now = new Date()) => {
+  const start = new Date(now);
+  start.setHours(0, 0, 0, 0);
+  start.setDate(start.getDate() - ((start.getDay() + 1) % 7)); // back to Saturday
+  return Array.from({ length: 7 }, (_, i) => {
+    const day = new Date(start.getTime() + i * 86_400_000);
+    const visits = s.checkIns.filter((c) => c.memberId === memberId && isSameDay(new Date(c.at), day)).length;
+    return { date: day, label: day.toLocaleDateString("en-US", { weekday: "narrow" }), visited: visits > 0, isToday: isSameDay(day, now), isFuture: day > now };
+  });
+};
+
+export const isBookedBy = (s: DemoState, sessionId: string, memberId = s.currentMemberId) =>
+  s.bookings.find((b) => b.sessionId === sessionId && b.memberId === memberId && b.status === "booked");

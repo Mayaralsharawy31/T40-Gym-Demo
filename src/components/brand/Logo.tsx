@@ -22,7 +22,7 @@ export function Logo({
         T40
       </span>
       {withTagline && (
-        <span className="mt-1 text-[0.55rem] font-semibold uppercase tracking-[0.3em] text-steel-300">Gym & Fitness Arena</span>
+        <span className="mt-1 whitespace-nowrap text-[0.55rem] font-semibold uppercase tracking-[0.3em] text-steel-300">Gym & Fitness Arena</span>
       )}
     </span>
   );

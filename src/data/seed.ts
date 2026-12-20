@@ -7,7 +7,7 @@ import { seedPlans as plans, trainers, weeklyTimetable } from "./gym";
  * generator keeps the numbers identical across resets.
  */
 
-export const DEMO_STATE_VERSION = 2;
+export const DEMO_STATE_VERSION = 3;
 export const DEMO_MEMBER_ID = "mem-001";
 export const DEMO_EMPLOYEE_ID = "emp-owner";
 
@@ -141,7 +141,7 @@ function buildCheckIns(now: Date, members: Member[], rand: () => number): CheckI
   const checkIns: CheckIn[] = [];
   let n = 1;
   const active = members.filter((m) => m.status === "active");
-  for (let d = -13; d <= 0; d++) {
+  for (let d = -29; d <= 0; d++) {
     const count = d === 0 ? 46 : 90 + Math.floor(rand() * 50);
     for (let i = 0; i < count; i++) {
       const m = active[Math.floor(rand() * active.length)];
@@ -150,6 +150,14 @@ function buildCheckIns(now: Date, members: Member[], rand: () => number): CheckI
       if (new Date(t) > now) continue;
       checkIns.push({ id: `ci-${n++}`, memberId: m.id, at: t, method: rand() < 0.7 ? "qr" : "front-desk" });
     }
+  }
+  // The demo member trains 4-5 times a week, so the weekly attendance preview looks real.
+  for (let d = -29; d <= 0; d++) {
+    const day = new Date(now.getTime() + d * DAY).getDay();
+    if (day === 5 || (day === 3 && d % 2 === 0)) continue; // rest on Fridays, some Wednesdays
+    const t = at(now, d, d === 0 ? "07:10" : "18:30");
+    if (new Date(t) > now) continue;
+    checkIns.push({ id: `ci-${n++}`, memberId: DEMO_MEMBER_ID, at: t, method: "qr" });
   }
   return checkIns.sort((a, b) => b.at.localeCompare(a.at));
 }

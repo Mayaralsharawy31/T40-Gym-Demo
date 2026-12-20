@@ -59,9 +59,9 @@ export function DemoPhoto({
       {!official && (
         <div
           title="Stock photo used for the demo. Not T40's facility."
-          className={cn("absolute z-10 flex items-center gap-1.5 rounded-md bg-black/55 px-2 py-1 text-[0.6rem] font-semibold uppercase tracking-wider text-steel-200 backdrop-blur", pos)}
+          className={cn("absolute z-10 flex items-center gap-1 rounded bg-black/40 px-1.5 py-0.5 text-[0.6rem] font-medium tracking-wide text-white/75 backdrop-blur-sm", pos)}
         >
-          <ImageIcon className="size-3" />
+          <ImageIcon className="size-2.5" />
           {src ? "Illustrative photo" : "Photo coming soon"}
           {label ? ` · ${label}` : ""}
         </div>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Inter } from "next/font/google";
 import { DemoSwitcher } from "@/components/shared/DemoSwitcher";
+import { Toaster } from "@/components/shared/Toaster";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <DemoSwitcher />
+        <Toaster />
       </body>
     </html>
   );

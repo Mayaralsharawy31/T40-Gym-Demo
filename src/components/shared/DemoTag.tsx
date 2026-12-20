@@ -1,33 +1,29 @@
-import { FlaskConical } from "lucide-react";
+import { Info } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Marks business information that T40 has NOT confirmed yet (prices, hours,
- * phone, invented coaches...). Every placeholder shown to the client must
- * carry this tag, so nobody mistakes it for real data.
+ * Subtle inline label for business details T40 has not confirmed yet
+ * (phone, hours...). Use sparingly: the DemoNotice disclaimer covers the
+ * screen as a whole; this marks individual facts people might act on.
  */
-export function DemoTag({ className, label = "Demo data" }: { className?: string; label?: string }) {
+export function DemoTag({ className, label = "Sample" }: { className?: string; label?: string }) {
   return (
     <span
-      title="Placeholder information, to be confirmed by T40"
-      className={cn(
-        "inline-flex shrink-0 items-center gap-1 rounded-md border border-dashed border-amber-400/50 bg-amber-400/10 px-1.5 py-0.5 align-middle text-[0.6rem] font-semibold uppercase tracking-wider text-amber-400",
-        className,
-      )}
+      title="Sample information, to be confirmed by T40"
+      className={cn("ml-1.5 inline-block align-middle text-[0.65rem] font-medium uppercase tracking-wider text-steel-400", className)}
     >
-      <FlaskConical className="size-3" />
-      {label}
+      ({label})
     </span>
   );
 }
 
-/** Thin strip explaining the tag. Shown at the top of the website and dashboard. */
+/** One-line disclaimer shown once per interface. Subtle, but always visible. */
 export function DemoNotice({ className }: { className?: string }) {
   return (
-    <div className={cn("flex items-center justify-center gap-2 bg-amber-400/10 px-4 py-1.5 text-center text-[0.7rem] text-amber-400", className)}>
-      <FlaskConical className="size-3.5 shrink-0" />
+    <div className={cn("flex items-center justify-center gap-2 border-b border-line px-4 py-1.5 text-center text-[0.7rem] text-steel-300", className)}>
+      <Info className="size-3.5 shrink-0 text-blue-400" />
       <span>
-        Demo preview. Items marked <strong>DEMO DATA</strong> are placeholders until confirmed by T40. Photos are illustrative and do not show T40&apos;s facility.
+        Demo preview: prices, schedules, staff and member records are sample data. Photos are illustrative and do not show T40&apos;s facility.
       </span>
     </div>
   );

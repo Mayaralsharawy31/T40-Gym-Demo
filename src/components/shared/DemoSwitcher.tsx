@@ -23,42 +23,49 @@ export function DemoSwitcher() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className={cn("fixed left-1/2 z-50 -translate-x-1/2 print:hidden", pathname.startsWith("/app") ? "bottom-28 md:bottom-4" : "bottom-4")}>
+    // Always outside the content: bottom-right on desktop. In the full-screen
+    // mobile app it sits at the very top so it never covers app controls.
+    <div
+      className={cn(
+        "fixed z-50 print:hidden",
+        pathname.startsWith("/app") ? "left-1/2 top-1.5 -translate-x-1/2 md:left-auto md:right-5 md:top-auto md:bottom-5 md:translate-x-0" : "bottom-5 right-5",
+      )}
+    >
       {open ? (
-        <div className="flex items-center gap-1 rounded-full border border-line-strong bg-ink-800/90 p-1.5 shadow-card backdrop-blur-xl animate-fade-up">
+        <div className="flex items-center gap-1 rounded-full border border-white/15 bg-[#17181c]/95 p-1.5 shadow-lg backdrop-blur-xl animate-fade-up">
           {links.map(({ href, label, icon: Icon, match }) => (
             <Link
               key={href}
               href={href}
               className={cn(
                 "flex items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold transition-colors",
-                match(pathname) ? "bg-blue-500 text-white" : "text-steel-200 hover:bg-white/5",
+                match(pathname) ? "bg-[#2f6bff] text-white" : "text-[#c9ccd2] hover:bg-white/5",
               )}
             >
               <Icon className="size-4" />
               <span className="hidden sm:inline">{label}</span>
             </Link>
           ))}
-          <span className="mx-1 h-5 w-px bg-line-strong" />
+          <span className="mx-1 h-5 w-px bg-white/15" />
           <button
             onClick={() => {
               if (confirm("Reset all demo data to its original state?")) resetDemo();
             }}
-            className="flex items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold text-steel-300 hover:bg-white/5"
+            className="flex items-center gap-2 rounded-full px-3 py-2 text-xs font-semibold text-[#9a9ea7] hover:bg-white/5"
             title="Reset demo data"
           >
             <RotateCcw className="size-4" />
           </button>
-          <button onClick={() => setOpen(false)} className="rounded-full p-2 text-steel-400 hover:bg-white/5" title="Hide">
+          <button onClick={() => setOpen(false)} className="rounded-full p-2 text-[#9a9ea7] hover:bg-white/5" title="Hide">
             <X className="size-4" />
           </button>
         </div>
       ) : (
         <button
           onClick={() => setOpen(true)}
-          className="flex items-center gap-2 rounded-full border border-line-strong bg-ink-800/90 px-4 py-2 text-xs font-semibold text-steel-200 shadow-card backdrop-blur-xl hover:text-bone"
+          className="flex items-center gap-2 rounded-full border border-white/15 bg-[#17181c]/90 px-3 py-1.5 text-xs font-semibold text-[#c9ccd2] shadow-lg backdrop-blur-xl hover:text-white md:px-4 md:py-2"
         >
-          <Layers className="size-4 text-blue-400" /> Demo
+          <Layers className="size-4 text-[#6f9dff]" /> Demo
         </button>
       )}
     </div>
