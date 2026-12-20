@@ -112,8 +112,8 @@
     transition: box-shadow 0.7s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .led-hover:hover {
-    border-color: rgb(111 157 255 / 0.22);
-    box-shadow: 0 0 32px -10px rgb(47 107 255 / 0.28);
+    border-color: rgb(111 157 255 / 0.28);
+    box-shadow: 0 0 34px -8px rgb(47 107 255 / 0.36);
   }
   /* Smooth charcoal backdrop: soft light from above, like the gym's LED ceiling.
      Pure CSS gradients: no image, no noise. */
