@@ -38,6 +38,12 @@
   --color-warning: #f2b66b;
   --color-danger: #ef4444;
 
+  /* Light surfaces: used by the member app only */
+  --color-paper: #f5f5f2;     /* app background, off-white */
+  --color-graphite: #16171a;  /* primary text on light */
+  --color-slate: #6a6e76;     /* secondary text on light */
+  --color-hairline: #e4e4df;  /* separators on light */
+
   --color-line: rgb(255 255 255 / 0.08);
   --color-line-strong: rgb(255 255 255 / 0.16);
 
