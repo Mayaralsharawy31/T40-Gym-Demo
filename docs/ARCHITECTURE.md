@@ -24,14 +24,18 @@ src/
 │  ├─ ui/                   Shared primitives: Button, Card, Badge, Input, Avatar,
 │  │                        StatCard, SectionHeading, Skeleton, Icon
 │  ├─ brand/Logo.tsx        T40 wordmark
-│  └─ shared/DemoSwitcher.tsx  Presenter bar: jump between interfaces, reset data
+│  └─ shared/
+│     ├─ DemoSwitcher.tsx   Presenter bar: jump between interfaces, reset data
+│     ├─ DemoTag.tsx        "DEMO DATA" tag + notice strip for unconfirmed info
+│     └─ DemoPhoto.tsx      Temporary photo placeholder (pass src for a real photo)
 ├─ config/navigation.ts     Every route of all three interfaces (built / planned)
 ├─ data/
 │  ├─ gym.ts                Static catalog: gym info, plans, trainers, classes, timetable
 │  └─ seed.ts               Generates the initial demo state relative to "today"
 ├─ lib/
 │  ├─ store/demo-store.ts   localStorage store + useDemoState() hook + resetDemo()
-│  ├─ store/actions.ts      All writes (book, cancel, check in, submit lead, add member...)
+│  ├─ store/actions.ts      All writes: bookings, check-ins, leads, trial, online registration,
+│  │                        renewal/freeze requests, PT bookings, packages, staff & roles
 │  ├─ store/selectors.ts    Pure read helpers (spots left, revenue, expiring...)
 │  └─ utils.ts              cn(), formatEGP(), date helpers
 └─ types/index.ts           Shared domain types
@@ -51,7 +55,8 @@ and `src/components/admin`.
 ```
 
 - **Static data** (plans, trainers, classes) is imported directly from `src/data/gym.ts`.
-- **Dynamic data** (members, bookings, check-ins, payments, leads, offers, announcements)
+- **Dynamic data** (packages, members, class & PT bookings, check-ins, payments, leads,
+  registrations, renewal/freeze requests, staff, roles, offers, announcements)
   lives in the store. Read with `useDemoState()` + selectors, write with `actions.ts`.
 - Seed dates are relative to the current day, so the demo never looks stale.
 - `useDemoState()` returns `null` during server render; pages show a `Skeleton` for that first frame.
@@ -68,3 +73,14 @@ and `src/components/admin`.
 - Helpers: `.text-display`, `.text-eyebrow`, `.bg-industrial`, `.led-line`, `.text-glow`.
 - Icons: `lucide-react`. Import directly in components; use `<Icon name="..."/>` only for
   icon names stored in data files.
+
+## Permissions
+
+Roles hold a list of `Permission`s (`src/types/index.ts`). `hasPermission(state, "...")` in
+`selectors.ts` checks the signed-in employee (`state.currentEmployeeId`). Each dashboard menu
+item declares the permission it needs in `config/navigation.ts`.
+
+## Demo data
+
+Placeholder content is flagged with `demo: true` in `src/data/gym.ts` (and `gym.demoFields`).
+Any screen showing such a value must render `<DemoTag />` next to it.

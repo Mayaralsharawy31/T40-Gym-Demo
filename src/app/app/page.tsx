@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Bell, CalendarClock, ChevronRight, Flame, QrCode } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Avatar, Badge, Card, Skeleton } from "@/components/ui";
+import { DemoTag } from "@/components/shared/DemoTag";
 import { useDemoState } from "@/lib/store/demo-store";
 import { classById, currentMember, memberBookings, planById, trainerById } from "@/lib/store/selectors";
 import { formatDate, formatTime, formatWeekday, initials } from "@/lib/utils";
@@ -26,7 +27,7 @@ export default function MemberHome() {
   }
 
   const me = currentMember(state)!;
-  const plan = planById(me.planId);
+  const plan = planById(state, me.planId);
   const next = memberBookings(state).find((b) => b.booking.status === "booked" && new Date(b.session.startsAt) > new Date());
   const daysLeft = Math.ceil((new Date(me.membershipEndsAt).getTime() - Date.now()) / 86_400_000);
 
@@ -55,7 +56,7 @@ export default function MemberHome() {
         </div>
         <div className="mt-8 flex items-end justify-between">
           <div>
-            <p className="text-eyebrow text-blue-300">{plan?.name} membership</p>
+            <p className="text-eyebrow flex items-center gap-2 text-blue-300">{plan?.name} membership {plan?.demo && <DemoTag />}</p>
             <p className="mt-1 font-display text-3xl font-bold uppercase">{daysLeft} days left</p>
             <p className="text-xs text-steel-300">Renews {formatDate(me.membershipEndsAt, { day: "numeric", month: "long" })}</p>
           </div>

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { ArrowRight, Dumbbell, Plus, Users } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+import { DemoNotice, DemoTag } from "@/components/shared/DemoTag";
+import { DemoPhoto } from "@/components/shared/DemoPhoto";
 import { Avatar, Badge, Button, Card, CardBody, CardHeader, CardTitle, Field, Input, SectionHeading, Select, StatCard } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Design system" };
@@ -81,6 +83,17 @@ export default function DesignSystemPage() {
             <Avatar initials="OM" accent="blue" />
             <Avatar initials="FA" accent="white" />
             <Avatar initials="KA" accent="steel" size="lg" />
+          </div>
+        </section>
+
+        <section className="space-y-6">
+          <h2 className="text-eyebrow">Demo data & temporary photos</h2>
+          <DemoNotice className="rounded-xl" />
+          <p className="flex items-center gap-3 text-sm text-steel-300">Package price EGP 2,200 <DemoTag /></p>
+          <div className="grid grid-cols-3 gap-3">
+            <DemoPhoto label="Strength floor" className="aspect-[4/3]" />
+            <DemoPhoto label="Hybrid X class" tone="warm" className="aspect-[4/3]" />
+            <DemoPhoto label="Cardio deck" tone="steel" className="aspect-[4/3]" />
           </div>
         </section>
 

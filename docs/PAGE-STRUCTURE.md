@@ -1,79 +1,107 @@
 # T40 Platform: page structure & development plan
 
-Status legend: ✅ built (foundation preview) · ⬜ planned
+Status legend: ✅ built (foundation preview) · ⬜ planned · 🆕 added after review on 20 Dec 2026
 
 All three interfaces live in one Next.js app and share one data store, so
 an action in one shows up in the others. The "Connected moments" column is
 what we will demo live to management.
 
+**Decisions so far**
+- English only for now. Arabic (right-to-left) can be added later if the client asks.
+- Temporary branding and photos until the official ones arrive (`DemoPhoto` placeholders, typeset `Logo`).
+- Every unconfirmed business detail is labelled **DEMO DATA** on screen (see "Demo data policy" below).
+- Remaining pages are on hold until the current visual design is approved.
+
 ---
 
 ## 1. Public website (`/`)
 
-Audience: prospective members. Goal: show the premium experience and turn visitors into leads.
+Audience: prospective members. Goal: show the premium experience and turn visitors into leads and sign-ups.
 
 | Route | Page | Key sections | Connected moments |
 |---|---|---|---|
-| `/` ✅ (hero + amenities) | Home | Hero ("Accentuate your uniqueness"), stats strip, amenities, signature classes (Hybrid X, Sculpt Pilates), coaches teaser, membership teaser, Instagram-style gallery, partner offer (ASC), free-trial form, location map | Free-trial form → **Leads** in dashboard |
+| `/` ✅ (hero, photos, amenities) | Home | Hero ("Accentuate your uniqueness"), stats strip, amenities, signature classes (Hybrid X, Sculpt Pilates), coaches teaser, membership teaser, photo gallery, partner offer (ASC), free-trial CTA, location map | |
 | `/about` ⬜ | About | Story, values (Premium quality · Close community · Unmatched experience), facility tour gallery, Nutrition Clinic | |
-| `/classes` ⬜ | Classes & timetable | Weekly timetable with filters, class cards with intensity, "book a trial class" | Spots left come from real bookings in the store |
+| `/classes` ⬜ | Classes & timetable | Weekly timetable with filters, class cards with intensity, "try this class free" | Spots left come from real bookings in the store |
 | `/trainers` ⬜ | Coaches | Team grid ("Meet the team behind every transformation"), coach profile drawer | Same trainer data as app & dashboard |
-| `/membership` ⬜ | Membership | 3 plans, comparison table, FAQ, "join" CTA | Plans/prices edited once, shown everywhere |
+| `/membership` ⬜ | Membership | Active packages, comparison table, FAQ, "Join online" CTA | Packages come from **Packages** in the dashboard |
+| `/free-trial` 🆕 ⬜ | Free trial booking | Pick interest (open gym / class / PT), date & time slot, contact details, confirmation screen | Creates a trial lead → **Leads** in dashboard |
+| `/join` 🆕 ⬜ | Online membership registration | 3 steps: choose package → personal details → start date & payment preference (pay at gym / online, simulated) → confirmation | Creates a registration → **Requests** in dashboard; approving it creates the member |
 | `/offers` ⬜ | Offers | Public offers (ASC partner deal, bring-a-friend) | Offers posted in dashboard appear here |
 | `/contact` ⬜ | Contact | Address, hours, map, WhatsApp/call buttons, contact form | Contact form → **Leads** |
 
 ## 2. Member app (`/app`), mobile-first
 
-Audience: existing members. Shown inside a phone frame on laptops, full screen on phones.
+Audience: existing members. Phone frame on laptops, full screen on phones.
 Logged in as the demo member **Nour Adel** (switchable during the pitch).
+Bottom tabs: Home · Book · Check in · Bookings · Profile.
 
 | Route | Screen | Key content | Connected moments |
 |---|---|---|---|
-| `/app` ✅ | Home | Greeting, digital membership card, streak & visits, next class, announcements, member offers | Announcements posted in dashboard appear here |
-| `/app/classes` ⬜ | Book a class | Day picker, class list with spots left, book / cancel, waitlist state | Booking → **Classes** roster in dashboard |
-| `/app/classes/[id]` ⬜ | Class detail | Description, coach, intensity, attendees count | |
-| `/app/check-in` ⬜ | Check-in QR | Large QR pass + "Simulate scan" button | Check-in → **Live check-ins** in dashboard |
-| `/app/progress` ⬜ | Progress | Weight / body-fat chart, InBody history, streak calendar, workout plan from coach | |
-| `/app/workout` ⬜ | Workout plan | Coach-assigned plan (Day A/B/C), mark exercises done | |
-| `/app/profile` ⬜ | Profile | Membership details & renewal, payment history, personal info, settings | Payments recorded in dashboard appear here |
-| `/app/notifications` ⬜ | Notifications | Booking reminders, renewal warning, announcements | |
+| `/app` ✅ | Home | Greeting, digital membership card, streak & visits, next class / PT session, announcements, offer highlight | Announcements posted in dashboard appear here |
+| `/app/book` ⬜ | Book | Two tabs: **Classes** (day picker, spots left, book / cancel) and **Personal training** shortcut | Class booking → **Classes** roster in dashboard |
+| `/app/personal-training` 🆕 ⬜ | Personal training booking | Choose coach, see price & PT credits left, pick slot, focus area, request → status (requested / confirmed) | Request → **Personal training** in dashboard; confirming it updates the app |
+| `/app/bookings` 🆕 ⬜ | My bookings | **Upcoming** and **Previous** lists covering classes and PT, with status (booked, attended, no-show, cancelled), cancel upcoming | Cancelling frees the spot in the dashboard |
+| `/app/check-in` ⬜ | Check-in QR | Large QR pass + "Simulate scan" button | Check-in → **Check-ins** in dashboard |
+| `/app/membership` 🆕 ⬜ | Membership details | Package, start/end dates, days left, freeze days used, included benefits; **Renew** (choose package) and **Request freeze** (start date, days, reason); request history with status | Requests → **Requests** in dashboard; approval updates the card here |
+| `/app/payments` 🆕 ⬜ | Payment history | Transactions with amount, method, status, receipt view | Payments recorded in dashboard appear here |
+| `/app/offers` 🆕 ⬜ | Exclusive member offers | Members-only offers (Nutrition Clinic 20%, bring a friend), code / QR to redeem | Offers created in dashboard for "members" appear here |
+| `/app/progress` ⬜ | Progress | Weight / body-fat chart, InBody history, streak calendar, coach workout plan | |
+| `/app/profile` ⬜ | Profile | Personal info, links to Membership, Payments, Offers, Progress, Notifications, settings | |
+| `/app/notifications` ⬜ | Notifications | Booking reminders, request approved/rejected, renewal warning, announcements | |
 
 ## 3. Management dashboard (`/admin`)
 
-Audience: owner, manager, front desk. Desktop-first, works on tablet.
+Audience: owner, manager, front desk, coaches, accountant. Desktop-first, works on tablet.
+The menu shows only the pages the signed-in employee's role allows (built in the sidebar already).
 
 | Route | Page | Key content | Connected moments |
 |---|---|---|---|
-| `/admin` ✅ (KPIs + feeds) | Overview | KPIs (active members, check-ins today, revenue, classes), live check-in feed, new leads, expiring memberships, attendance chart | Everything updates live from the other two interfaces |
+| `/admin` ✅ (KPIs + feeds) | Overview | KPIs, live check-in feed, new leads, pending requests, expiring memberships, attendance chart | Everything updates live from the other two interfaces |
 | `/admin/members` ⬜ | Members | Searchable table, status filters, add member | |
-| `/admin/members/[id]` ⬜ | Member profile | Plan, visits, bookings, payments, notes, freeze / renew | |
+| `/admin/members/[id]` ⬜ | Member profile | Package, visits, class & PT bookings, payments, requests, notes, renew / freeze manually | |
+| `/admin/requests` 🆕 ⬜ | Requests | Tabs: **Renewals**, **Freezes**, **Online registrations**. Approve / reject with one click | Receives app renewal/freeze requests and website sign-ups; approval updates the member in the app |
 | `/admin/check-ins` ⬜ | Check-ins | Live feed, manual check-in, hourly traffic chart | Receives app check-ins in real time |
 | `/admin/classes` ⬜ | Classes & schedule | Weekly calendar, session rosters, capacity bars | Receives app bookings |
-| `/admin/leads` ⬜ | Leads (CRM) | Kanban by status (new → contacted → trial → converted), convert to member | Receives website trial & contact forms |
-| `/admin/payments` ⬜ | Payments | Transactions, record payment, revenue by plan & method | |
-| `/admin/trainers` ⬜ | Trainers | Coach list, classes per coach, assigned members, ratings | |
-| `/admin/marketing` ⬜ | Offers & announcements | Create offer / announcement | Publishes to website and app |
-| `/admin/reports` ⬜ | Reports | Revenue trend, retention, peak hours, class popularity | |
+| `/admin/personal-training` 🆕 ⬜ | Personal training | Calendar by coach, incoming requests (confirm / decline), completed sessions, PT revenue | Receives app PT requests |
+| `/admin/leads` ⬜ | Leads (CRM) | Kanban by status (new → contacted → trial booked → converted), trial date, convert to member | Receives website trial & contact forms |
+| `/admin/payments` ⬜ | Payments | Transactions, record payment, revenue by package & method | |
+| `/admin/packages` 🆕 ⬜ | Membership packages | List of packages, create / edit (name, price, duration, features, freeze days, PT sessions), show/hide on website, members per package | Changes appear on the website pricing and the app renewal options |
+| `/admin/trainers` ⬜ | Trainers | Coach list, classes & PT per coach, assigned members, ratings | |
+| `/admin/marketing` ⬜ | Offers & news | Create offer (public or members-only) / announcement | Publishes to website and app |
+| `/admin/reports` ⬜ | Reports | Revenue trend, retention, peak hours, class popularity, PT utilisation | |
+| `/admin/staff` 🆕 ⬜ | Staff, roles & permissions | Employee list (add / deactivate), roles (Owner, Gym Manager, Front Desk, Coach, Accountant), permission matrix with toggles, **"View dashboard as…"** switcher | Switching role hides/shows menu items and actions immediately |
 
-Also built: `/design` ✅, the living design-system reference (not part of the client demo).
+Also built: `/design` ✅, the design-system reference (not part of the client demo).
 
 ---
+
+## Demo data policy
+
+- Confirmed from @t40_gym Instagram: name, tagline, motto, address, map link, 13.8K community,
+  Hybrid X (Sun/Tue/Thu 5 PM, Coach Omar & Coach Farah), Sculpt Pilates, Open Gym, Nutrition Clinic 20% member discount,
+  ASC sporting club offer (2 free visits, 25% off Open Gym monthly).
+- Everything else is placeholder and flagged in code with `demo: true` (or `gym.demoFields`),
+  and on screen with the amber **DEMO DATA** tag: package prices, coach details, other classes and times,
+  phone, email, hours, extra stats, staff names.
+- A strip at the top of the website and dashboard explains the tag. All photos show a "Temporary photo" label.
+- Members, bookings, payments and leads are obviously fictional sample records for the demo.
 
 ## Development plan (proposed order)
 
 Each phase ends with something we can click through.
 
-1. **Foundation** ✅ project, design system, shared data store, shells for all three interfaces.
-2. **Website** Home (full), Classes, Coaches, Membership, Offers, Contact, About. Free-trial and contact forms write leads.
-3. **Member app** Book a class, Check-in QR, Progress & workout plan, Profile, Notifications.
-4. **Dashboard** Members (+ profile), Check-ins, Classes, Leads, Payments, Trainers, Offers & news, Reports.
-5. **Connected demo polish** live cross-tab updates, toasts, empty/loading states, mobile QA, scripted 5-minute demo walkthrough, reset button check.
-6. **Assets** swap placeholders for the real T40 logo, photos and videos from the client.
+1. **Foundation** ✅ project, design system, shared data store, shells, data model for all features above.
+2. **Visual design approval** ⏸ waiting for your review of the current screens.
+3. **Website** Home (full), Free trial, Join online, Membership, Classes, Coaches, Offers, Contact, About.
+4. **Member app** Book (classes + PT), My bookings, Check-in, Membership (renew / freeze), Payments, Member offers, Progress, Profile, Notifications.
+5. **Dashboard** Requests, Members (+ profile), Check-ins, Classes, Personal training, Leads, Payments, Packages, Staff & roles, Trainers, Offers & news, Reports.
+6. **Connected demo polish** live cross-tab updates, toasts, empty/loading states, mobile QA, scripted 5-minute demo walkthrough.
+7. **Assets** swap placeholders for the official T40 logo, photos and confirmed business details.
 
-## Open questions for the client / you
+## Still needed from the client
 
-- Real logo files (SVG/PNG) and photo/video assets we can use?
-- Real membership plans and prices (current EGP values are placeholders).
-- Real coach names, photos and bios beyond Coach Omar and Coach Farah.
+- Official logo files (SVG/PNG), photos and videos.
+- Real packages and prices, freeze rules, PT pricing.
+- Coach names, photos and bios beyond Coach Omar and Coach Farah.
 - Opening hours, phone and WhatsApp number.
-- Should the website be bilingual (English + Arabic, right-to-left)?

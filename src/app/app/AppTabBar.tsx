@@ -11,7 +11,7 @@ export function AppTabBar() {
   return (
     <nav className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-[430px] border-t border-line bg-ink-900/90 px-3 pb-6 pt-2 backdrop-blur-xl md:absolute md:pb-5">
       <ul className="flex justify-between">
-        {appNav.map((item) => {
+        {appNav.filter((i) => i.tab).map((item) => {
           const active = item.href === "/app" ? pathname === "/app" : pathname.startsWith(item.href);
           const isCheckIn = item.href === "/app/check-in";
           return (

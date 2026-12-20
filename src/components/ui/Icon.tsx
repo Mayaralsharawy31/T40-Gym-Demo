@@ -1,6 +1,6 @@
 import {
-  Activity, Apple, BadgeCheck, BarChart3, CalendarDays, CalendarPlus, Circle, Dumbbell, Home, Inbox, Info,
-  LayoutDashboard, MapPin, Megaphone, QrCode, ScanLine, Sofa, Tag, User, UserCheck, Users, Wallet,
+  Activity, Apple, BadgeCheck, BarChart3, Bell, CalendarDays, CalendarPlus, Circle, ClipboardCheck, Dumbbell, Home, Inbox, Info,
+  LayoutDashboard, MapPin, Megaphone, Package, QrCode, ScanLine, ShieldCheck, Sofa, Tag, User, UserCheck, UserPlus, Users, Wallet,
   type LucideIcon, type LucideProps,
 } from "lucide-react";
 
@@ -10,8 +10,8 @@ import {
  * import icons from lucide-react directly instead.
  */
 const registry: Record<string, LucideIcon> = {
-  Activity, Apple, BadgeCheck, BarChart3, CalendarDays, CalendarPlus, Dumbbell, Home, Inbox, Info,
-  LayoutDashboard, MapPin, Megaphone, QrCode, ScanLine, Sofa, Tag, User, UserCheck, Users, Wallet,
+  Activity, Apple, BadgeCheck, BarChart3, Bell, CalendarDays, CalendarPlus, ClipboardCheck, Dumbbell, Home, Inbox, Info,
+  LayoutDashboard, MapPin, Megaphone, Package, QrCode, ScanLine, ShieldCheck, Sofa, Tag, User, UserCheck, UserPlus, Users, Wallet,
 };
 
 export function Icon({ name, ...props }: { name: string } & LucideProps) {

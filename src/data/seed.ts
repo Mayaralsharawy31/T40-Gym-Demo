@@ -1,5 +1,5 @@
-import type { Booking, CheckIn, ClassSession, DemoState, Lead, Member, Payment } from "@/types";
-import { plans, weeklyTimetable } from "./gym";
+import type { Booking, CheckIn, ClassSession, DemoState, Employee, Lead, Member, MembershipRequest, Payment, PTBooking, Registration, Role } from "@/types";
+import { seedPlans as plans, trainers, weeklyTimetable } from "./gym";
 
 /**
  * Builds the initial demo state. Dates are generated relative to "now", so the
@@ -7,8 +7,9 @@ import { plans, weeklyTimetable } from "./gym";
  * generator keeps the numbers identical across resets.
  */
 
-export const DEMO_STATE_VERSION = 1;
+export const DEMO_STATE_VERSION = 2;
 export const DEMO_MEMBER_ID = "mem-001";
+export const DEMO_EMPLOYEE_ID = "emp-owner";
 
 function rng(seed: number) {
   let s = seed;
@@ -66,7 +67,7 @@ function buildMembers(now: Date, rand: () => number): Member[] {
       phone: `+20 1${Math.floor(rand() * 3)}${String(Math.floor(rand() * 1e8)).padStart(8, "0")}`,
       gender: female ? "female" : "male",
       joinedAt: at(now, -joinedDaysAgo),
-      planId: plans[Math.floor(rand() * plans.length)].id,
+      planId: plans.filter((p) => p.active)[Math.floor(rand() * 3)].id,
       status,
       membershipEndsAt: at(now, endsIn),
       trainerId: rand() < 0.3 ? ["tr-omar", "tr-karim", "tr-nour", "tr-salma"][Math.floor(rand() * 4)] : undefined,
@@ -177,12 +178,89 @@ function buildPayments(now: Date, members: Member[], rand: () => number): Paymen
 
 function buildLeads(now: Date): Lead[] {
   return [
-    { id: "lead-1", name: "Mohamed Samy", phone: "+20 122 555 0101", interest: "Free trial · Open Gym", source: "website", status: "new", createdAt: at(now, 0, "08:15") },
+    { id: "lead-1", name: "Mohamed Samy", phone: "+20 122 555 0101", interest: "Free trial · Open Gym", source: "website", kind: "trial", status: "new", preferredDate: at(now, 1, "19:00"), createdAt: at(now, 0, "08:15") },
     { id: "lead-2", name: "Reem Hosny", phone: "+20 111 555 0144", email: "reem@example.com", interest: "Sculpt Pilates", source: "instagram", status: "contacted", createdAt: at(now, -1, "19:40") },
     { id: "lead-3", name: "Amr Galal", phone: "+20 100 555 0177", interest: "Personal training", source: "referral", status: "trial-booked", createdAt: at(now, -2, "13:05"), preferredDate: at(now, 1, "18:00") },
     { id: "lead-4", name: "Sara Mounir", phone: "+20 127 555 0190", interest: "ASC partner offer", source: "partner", status: "new", createdAt: at(now, -2, "10:30") },
     { id: "lead-5", name: "Khaled Fouad", phone: "+20 106 555 0122", interest: "Hybrid X", source: "walk-in", status: "converted", createdAt: at(now, -6, "17:20") },
-    { id: "lead-6", name: "Mai Ezzat", phone: "+20 115 555 0133", interest: "Nutrition Clinic", source: "website", status: "lost", createdAt: at(now, -9, "11:00") },
+    { id: "lead-6", name: "Mai Ezzat", phone: "+20 115 555 0133", interest: "Nutrition Clinic", source: "website", kind: "contact", status: "lost", createdAt: at(now, -9, "11:00") },
+  ];
+}
+
+function buildPTBookings(now: Date, members: Member[], rand: () => number): PTBooking[] {
+  const focuses = ["Strength technique", "Fat loss", "Mobility", "Hypertrophy", "Conditioning", "Posture"];
+  const list: PTBooking[] = [
+    { id: "pt-1", memberId: DEMO_MEMBER_ID, trainerId: "tr-farah", startsAt: at(now, -6, "18:00"), durationMin: 60, focus: "Glutes & core", status: "completed", createdAt: at(now, -9) },
+    { id: "pt-2", memberId: DEMO_MEMBER_ID, trainerId: "tr-farah", startsAt: at(now, -2, "18:00"), durationMin: 60, focus: "Lower body strength", status: "completed", createdAt: at(now, -5) },
+    { id: "pt-3", memberId: DEMO_MEMBER_ID, trainerId: "tr-farah", startsAt: at(now, 2, "18:00"), durationMin: 60, focus: "Upper body", status: "confirmed", createdAt: at(now, -1) },
+  ];
+  const withTrainer = members.filter((m) => m.trainerId && m.id !== DEMO_MEMBER_ID);
+  let n = 4;
+  for (let d = -7; d <= 7; d++) {
+    const count = 3 + Math.floor(rand() * 4);
+    for (let i = 0; i < count; i++) {
+      const m = withTrainer[Math.floor(rand() * withTrainer.length)];
+      const hour = 7 + Math.floor(rand() * 14);
+      const past = d < 0;
+      list.push({
+        id: `pt-${n++}`,
+        memberId: m.id,
+        trainerId: m.trainerId!,
+        startsAt: at(now, d, `${String(hour).padStart(2, "0")}:00`),
+        durationMin: rand() < 0.8 ? 60 : 45,
+        focus: focuses[Math.floor(rand() * focuses.length)],
+        status: past ? (rand() < 0.9 ? "completed" : "cancelled") : rand() < 0.2 ? "requested" : "confirmed",
+        createdAt: at(now, d - 3),
+      });
+    }
+  }
+  return list.sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+}
+
+function buildRequests(now: Date): MembershipRequest[] {
+  return [
+    { id: "req-1", memberId: "mem-004", type: "freeze", freezeFrom: at(now, 2), freezeDays: 10, reason: "Travelling for work", status: "pending", createdAt: at(now, 0, "07:30") },
+    { id: "req-2", memberId: "mem-011", type: "renewal", planId: "plan-hybrid", status: "pending", createdAt: at(now, -1, "21:10") },
+    { id: "req-3", memberId: "mem-023", type: "renewal", planId: "plan-elite", status: "pending", createdAt: at(now, -1, "16:45") },
+    { id: "req-4", memberId: "mem-008", type: "freeze", freezeFrom: at(now, -5), freezeDays: 7, reason: "Minor injury", status: "approved", createdAt: at(now, -6), reviewedBy: "emp-manager", reviewedAt: at(now, -6, "12:00") },
+    { id: "req-5", memberId: "mem-031", type: "renewal", planId: "plan-open", status: "approved", createdAt: at(now, -8), reviewedBy: "emp-desk-1", reviewedAt: at(now, -8, "15:00") },
+  ];
+}
+
+function buildRegistrations(now: Date): Registration[] {
+  return [
+    { id: "reg-1", firstName: "Omar", lastName: "Shawky", email: "omar.shawky@example.com", phone: "+20 120 555 0188", gender: "male", planId: "plan-hybrid", startDate: at(now, 1), paymentPreference: "pay-at-gym", status: "pending", createdAt: at(now, 0, "09:20") },
+    { id: "reg-2", firstName: "Lina", lastName: "Abdallah", email: "lina.a@example.com", phone: "+20 109 555 0166", gender: "female", planId: "plan-open", startDate: at(now, 3), paymentPreference: "online", status: "pending", createdAt: at(now, -1, "22:05") },
+  ];
+}
+
+export const seedRoles: Role[] = [
+  { id: "role-owner", name: "Owner", description: "Full access to everything, including staff and permissions.", system: true, permissions: ["dashboard.view", "members.view", "members.edit", "checkins.manage", "classes.manage", "pt.manage", "leads.manage", "requests.review", "payments.view", "payments.record", "packages.manage", "marketing.manage", "reports.view", "staff.manage"] },
+  { id: "role-manager", name: "Gym Manager", description: "Runs daily operations, approves requests and manages packages.", system: true, permissions: ["dashboard.view", "members.view", "members.edit", "checkins.manage", "classes.manage", "pt.manage", "leads.manage", "requests.review", "payments.view", "payments.record", "packages.manage", "marketing.manage", "reports.view"] },
+  { id: "role-desk", name: "Front Desk", description: "Check-ins, new members, leads and payments at the desk.", system: true, permissions: ["dashboard.view", "members.view", "members.edit", "checkins.manage", "leads.manage", "payments.record"] },
+  { id: "role-coach", name: "Coach", description: "Sees their classes, PT sessions and assigned members.", system: true, permissions: ["dashboard.view", "members.view", "classes.manage", "pt.manage"] },
+  { id: "role-accountant", name: "Accountant", description: "Payments and financial reports only.", permissions: ["dashboard.view", "payments.view", "reports.view"] },
+];
+
+function buildEmployees(now: Date): Employee[] {
+  const coaches: Employee[] = trainers.map((t, i) => ({
+    id: `emp-${t.id.replace("tr-", "")}`,
+    name: t.name,
+    email: `${t.id.replace("tr-", "")}@t40gym.com`,
+    phone: `+20 100 555 01${String(10 + i)}`,
+    roleId: "role-coach",
+    trainerId: t.id,
+    status: "active",
+    joinedAt: at(now, -400 + i * 30),
+    initials: t.initials,
+  }));
+  return [
+    { id: DEMO_EMPLOYEE_ID, name: "Gym Owner", email: "owner@t40gym.com", phone: "+20 100 555 0100", roleId: "role-owner", status: "active", joinedAt: at(now, -700), initials: "GO" },
+    { id: "emp-manager", name: "Hany Mostafa", email: "hany@t40gym.com", phone: "+20 100 555 0101", roleId: "role-manager", status: "active", joinedAt: at(now, -600), initials: "HM" },
+    { id: "emp-desk-1", name: "Aya Samir", email: "aya@t40gym.com", phone: "+20 100 555 0102", roleId: "role-desk", status: "active", joinedAt: at(now, -300), initials: "AS" },
+    { id: "emp-desk-2", name: "Mahmoud Reda", email: "mahmoud@t40gym.com", phone: "+20 100 555 0103", roleId: "role-desk", status: "active", joinedAt: at(now, -120), initials: "MR" },
+    { id: "emp-acc", name: "Nermeen Fawzy", email: "nermeen@t40gym.com", phone: "+20 100 555 0104", roleId: "role-accountant", status: "inactive", joinedAt: at(now, -450), initials: "NF" },
+    ...coaches,
   ];
 }
 
@@ -193,7 +271,14 @@ export function createSeedState(now = new Date()): DemoState {
   return {
     version: DEMO_STATE_VERSION,
     currentMemberId: DEMO_MEMBER_ID,
+    currentEmployeeId: DEMO_EMPLOYEE_ID,
+    plans: plans.map((p) => ({ ...p })),
     members,
+    ptBookings: buildPTBookings(now, members, rand),
+    requests: buildRequests(now),
+    registrations: buildRegistrations(now),
+    roles: seedRoles.map((r) => ({ ...r, permissions: [...r.permissions] })),
+    employees: buildEmployees(now),
     sessions,
     bookings: buildBookings(now, members, sessions, rand),
     checkIns: buildCheckIns(now, members, rand),

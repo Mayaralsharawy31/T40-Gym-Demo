@@ -3,6 +3,8 @@ import { Logo } from "@/components/brand/Logo";
 import { ButtonLink, Card } from "@/components/ui";
 import { Icon } from "@/components/ui/Icon";
 import { gym } from "@/data/gym";
+import { DemoPhoto } from "@/components/shared/DemoPhoto";
+import { DemoTag } from "@/components/shared/DemoTag";
 
 /**
  * Website home: FOUNDATION PREVIEW.
@@ -27,26 +29,30 @@ export default function HomePage() {
               <ButtonLink href="/membership" size="lg" variant="outline">View memberships</ButtonLink>
             </div>
           </div>
-          <div className="relative hidden aspect-[4/5] overflow-hidden rounded-card border border-line bg-ink-800 md:block">
-            {/* Placeholder for gym photography / video from Instagram */}
-            <div className="absolute inset-0 bg-[linear-gradient(135deg,#1e2025,#0a0a0c)]" />
-            <div className="absolute inset-x-8 top-10 led-line" />
-            <div className="absolute inset-0 grid place-items-center">
+          <DemoPhoto label="Arena entrance / logo wall" className="hidden aspect-[4/5] md:block">
+            <div className="grid h-full place-items-center">
               <Logo size="xl" glow />
             </div>
             <div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-full bg-black/50 px-4 py-2 text-sm backdrop-blur">
               <Play className="size-4 fill-blue-400 text-blue-400" /> Tour the arena
             </div>
-          </div>
+          </DemoPhoto>
         </div>
         <div className="mx-auto grid max-w-7xl grid-cols-2 border-t border-line md:grid-cols-4">
           {gym.stats.map((s) => (
             <div key={s.label} className="border-line px-5 py-8 md:px-8 [&:not(:last-child)]:border-r">
-              <div className="font-display text-4xl font-bold">{s.value}</div>
+              <div className="flex items-center gap-2 font-display text-4xl font-bold">{s.value}{s.demo && <DemoTag />}</div>
               <div className="mt-1 text-xs uppercase tracking-wider text-steel-400">{s.label}</div>
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-5 pt-24 md:grid-cols-4 md:px-8">
+        <DemoPhoto label="Strength floor" className="aspect-[3/4]" />
+        <DemoPhoto label="Hybrid X class" tone="warm" className="aspect-[3/4] md:translate-y-8" />
+        <DemoPhoto label="Cardio deck" tone="steel" className="aspect-[3/4]" />
+        <DemoPhoto label="Coaching team" className="aspect-[3/4] md:translate-y-8" />
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-24 md:px-8">
@@ -58,7 +64,7 @@ export default function HomePage() {
               <span className="grid size-11 place-items-center rounded-xl bg-blue-500/10 text-blue-400">
                 <Icon name={a.icon} className="size-5" />
               </span>
-              <h3 className="mt-5 font-display text-2xl font-bold uppercase">{a.title}</h3>
+              <h3 className="mt-5 flex items-center gap-2 font-display text-2xl font-bold uppercase">{a.title}{a.demo && <DemoTag />}</h3>
               <p className="mt-2 text-sm text-steel-300">{a.description}</p>
             </Card>
           ))}

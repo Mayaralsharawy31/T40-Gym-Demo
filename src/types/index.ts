@@ -22,10 +22,13 @@ export interface GymInfo {
   email: string;
   instagram: string;
   hours: { days: string; open: string; close: string }[];
-  stats: { label: string; value: string }[];
-  amenities: { id: ID; title: string; description: string; icon: string }[];
+  stats: { label: string; value: string; demo?: boolean }[];
+  amenities: { id: ID; title: string; description: string; icon: string; demo?: boolean }[];
+  /** Keys of GymInfo that are placeholders, not confirmed by T40. Shown with a "Demo data" tag. */
+  demoFields: (keyof GymInfo)[];
 }
 
+/** A membership package. Managed in the dashboard, shown on the website and in the app. */
 export interface MembershipPlan {
   id: ID;
   name: string;
@@ -35,6 +38,12 @@ export interface MembershipPlan {
   features: string[];
   highlighted?: boolean;
   badge?: string;
+  /** Hidden packages stay on existing members but are not sold anymore. */
+  active: boolean;
+  maxFreezeDays: number;
+  ptSessionsIncluded: number;
+  /** true = placeholder content, not confirmed by T40 */
+  demo?: boolean;
 }
 
 export interface Trainer {
@@ -47,6 +56,9 @@ export interface Trainer {
   rating: number;
   initials: string;
   accent: "blue" | "steel" | "white";
+  /** true = details are placeholders. Only the names Coach Omar & Coach Farah are confirmed (Instagram). */
+  demo?: boolean;
+  ptPricePerSession: number;
 }
 
 export type ClassCategory = "HIIT" | "Strength" | "Pilates" | "Cardio" | "Mobility" | "Boxing";
@@ -61,6 +73,7 @@ export interface GymClass {
   durationMin: number;
   intensity: Intensity;
   trainerIds: ID[];
+  demo?: boolean;
 }
 
 /** A concrete, bookable occurrence of a class. */
@@ -133,6 +146,7 @@ export interface Lead {
   source: LeadSource;
   status: LeadStatus;
   createdAt: ISODate;
+  kind?: "trial" | "contact";
   preferredDate?: ISODate;
   note?: string;
 }
@@ -155,6 +169,85 @@ export interface Announcement {
   pinned?: boolean;
 }
 
+/** One-to-one personal training booking. */
+export interface PTBooking {
+  id: ID;
+  memberId: ID;
+  trainerId: ID;
+  startsAt: ISODate;
+  durationMin: number;
+  focus: string;
+  status: "requested" | "confirmed" | "completed" | "cancelled";
+  createdAt: ISODate;
+}
+
+/** Renewal or freeze request sent from the member app, reviewed in the dashboard. */
+export interface MembershipRequest {
+  id: ID;
+  memberId: ID;
+  type: "renewal" | "freeze";
+  planId?: ID; // renewal: plan to renew on
+  freezeFrom?: ISODate;
+  freezeDays?: number;
+  reason?: string;
+  status: "pending" | "approved" | "rejected";
+  createdAt: ISODate;
+  reviewedBy?: ID; // employee id
+  reviewedAt?: ISODate;
+}
+
+/** Online membership registration from the website, confirmed by the front desk. */
+export interface Registration {
+  id: ID;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  gender: "male" | "female";
+  planId: ID;
+  startDate: ISODate;
+  paymentPreference: "pay-at-gym" | "online";
+  status: "pending" | "approved" | "rejected";
+  createdAt: ISODate;
+  memberId?: ID; // set when approved
+}
+
+export type Permission =
+  | "dashboard.view"
+  | "members.view"
+  | "members.edit"
+  | "checkins.manage"
+  | "classes.manage"
+  | "pt.manage"
+  | "leads.manage"
+  | "requests.review"
+  | "payments.view"
+  | "payments.record"
+  | "packages.manage"
+  | "marketing.manage"
+  | "reports.view"
+  | "staff.manage";
+
+export interface Role {
+  id: ID;
+  name: string;
+  description: string;
+  permissions: Permission[];
+  system?: boolean; // built-in roles cannot be deleted
+}
+
+export interface Employee {
+  id: ID;
+  name: string;
+  email: string;
+  phone: string;
+  roleId: ID;
+  trainerId?: ID; // links coaches to their trainer profile
+  status: "active" | "inactive";
+  joinedAt: ISODate;
+  initials: string;
+}
+
 export interface WorkoutPlan {
   id: ID;
   memberId: ID;
@@ -167,7 +260,14 @@ export interface WorkoutPlan {
 export interface DemoState {
   version: number;
   currentMemberId: ID; // who is "logged in" to the member app
+  currentEmployeeId: ID; // who is "logged in" to the dashboard (drives permissions)
+  plans: MembershipPlan[];
   members: Member[];
+  ptBookings: PTBooking[];
+  requests: MembershipRequest[];
+  registrations: Registration[];
+  roles: Role[];
+  employees: Employee[];
   sessions: ClassSession[];
   bookings: Booking[];
   checkIns: CheckIn[];
