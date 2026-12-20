@@ -224,7 +224,7 @@ export default function WorkoutLogger() {
         </div>
       )}
 
-      <Sheet open={picker} onClose={() => setPicker(false)} title="Add exercise">
+      <Sheet open={picker} onClose={() => setPicker(false)} title="Exercise library">
         <ExerciseList onPick={(id) => { addExerciseToWorkout(id); setPicker(false); }} />
       </Sheet>
 

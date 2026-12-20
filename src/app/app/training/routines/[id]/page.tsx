@@ -40,7 +40,7 @@ export default function RoutineDetail() {
             <Link href={`/app/training/routines/${r.id}/edit`} className="text-sm font-medium text-blue-600">Edit</Link>
           ) : (
             <button
-              onClick={() => { const copy = duplicateRoutine(r.id); toast("Copied to My routines. You can edit the copy."); router.push(`/app/training/routines/${copy}/edit`); }}
+              onClick={() => { const copy = duplicateRoutine(r.id); toast("Copied to My workouts. You can edit the copy."); router.push(`/app/training/routines/${copy}/edit`); }}
               className="flex items-center gap-1 text-sm font-medium text-blue-600"
             >
               <Copy className="size-4" /> Save a copy
@@ -48,6 +48,7 @@ export default function RoutineDetail() {
           )
         }
       />
+      {!own && plan?.note && <p className="mx-5 mt-3 border-l-2 border-blue-600 pl-3 text-sm leading-snug text-slate">“{plan.note}”</p>}
       <p className="mt-2 px-5 text-sm text-slate">{r.exercises.length} exercises · {r.exercises.reduce((n, e) => n + e.sets, 0)} sets{last ? ` · last done ${fmtDay(last.startedAt)}` : ""}</p>
 
       <Group className="mt-5">

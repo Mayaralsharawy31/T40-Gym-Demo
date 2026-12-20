@@ -91,7 +91,7 @@ export function RoutineBuilder({ routine }: { routine?: Routine }) {
         </button>
       </div>
 
-      <Sheet open={picker} onClose={() => setPicker(false)} title="Add exercise">
+      <Sheet open={picker} onClose={() => setPicker(false)} title="Exercise library">
         <ExerciseList
           onPick={(id) => {
             const ex = exerciseById(id);

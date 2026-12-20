@@ -1,20 +1,19 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { BookOpen, History, Play, Plus, Trophy } from "lucide-react";
+import { History, LineChart, Play, Plus } from "lucide-react";
 import { trainerById } from "@/lib/store/selectors";
 import { useDemoState } from "@/lib/store/demo-store";
 import { startWorkout } from "@/lib/store/training-actions";
-import {
-  activePlan, finishedLogs, lastDoneRoutine, ownRoutines, periodStats, planRoutines, planWeek,
-} from "@/lib/store/training-selectors";
-import Link from "next/link";
-import { durationMin, formatVolume, volume as volumeOf } from "@/lib/training";
-import { exercises } from "@/data/exercises";
+import { activePlan, lastDoneRoutine, nextPlanRoutine, ownRoutines, planRoutines } from "@/lib/store/training-selectors";
 import type { Routine } from "@/types";
 import { Group, PageHeader, Row, SectionLabel, fmtDay } from "./ui";
 
-/** Training hub: plan from the coach, own routines, shortcuts and recent sessions. */
+/**
+ * Training home, kept deliberately simple for everyday members:
+ * start a workout, pick one of "My workouts", create one, or look back.
+ * Plan details, the exercise library and records live one tap deeper.
+ */
 export default function TrainingHome() {
   const state = useDemoState();
   const router = useRouter();
@@ -23,10 +22,8 @@ export default function TrainingHome() {
 
   const plan = activePlan(state);
   const coach = plan && trainerById(plan.trainerId);
-  const fromCoach = planRoutines(state, plan?.id);
-  const mine = ownRoutines(state);
-  const logs = finishedLogs(state);
-  const month = periodStats(logs, 30);
+  const workouts: Routine[] = [...planRoutines(state, plan?.id), ...ownRoutines(state)];
+  const next = nextPlanRoutine(state) ?? workouts[0];
   const active = state.activeWorkout;
 
   function start(routineId?: string) {
@@ -34,98 +31,66 @@ export default function TrainingHome() {
     router.push("/app/training/workout");
   }
 
-  const routineRow = (r: Routine) => {
-    const last = lastDoneRoutine(state, r.id);
-    return (
-      <Row
-        key={r.id}
-        href={`/app/training/routines/${r.id}`}
-        title={r.name}
-        subtitle={`${r.exercises.length} exercises · ${last ? `last done ${fmtDay(last.startedAt)}` : "not done yet"}`}
-        chevron={false}
-        trailing={
-          <button
-            type="button"
-            onClick={(e) => { e.preventDefault(); start(r.id); }}
-            aria-label={`Start ${r.name}`}
-            disabled={Boolean(active)}
-            className="grid size-9 shrink-0 place-items-center rounded-full bg-blue-600 text-white transition-colors hover:bg-blue-700 disabled:bg-slate/30"
-          >
-            <Play className="size-4 translate-x-px fill-current" />
-          </button>
-        }
-      />
-    );
-  };
-
   return (
     <div className="pb-10">
-      <PageHeader
-        title="Training"
-        right={
-          <Link href="/app/training/routines/new" className="flex items-center gap-1 text-sm font-medium text-blue-600">
-            <Plus className="size-4" /> New routine
-          </Link>
-        }
-      />
+      <PageHeader title="Training" />
 
-      {/* Last 30 days, one quiet line */}
-      <p className="mt-1 px-5 text-sm text-slate">
-        Last 30 days · <span className="font-medium text-graphite">{month.workouts} workouts</span> · {formatVolume(month.volume)} lifted · {month.prs} records
-      </p>
-
-      {active && (
+      {/* 1. Start workout */}
+      <div className="mt-5 px-5">
         <button
-          onClick={() => router.push("/app/training/workout")}
-          className="mx-5 mt-5 flex w-[calc(100%-2.5rem)] items-center justify-between rounded-xl bg-graphite px-4 py-3.5 text-left text-white"
+          onClick={() => start(next?.id)}
+          className="flex w-full items-center gap-4 rounded-xl bg-graphite px-4 py-4 text-left text-white transition-colors hover:bg-black"
         >
-          <span>
-            <span className="block text-xs text-white/60">In progress</span>
-            <span className="font-medium">{active.log.name}</span>
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-blue-600">
+            <Play className="size-5 translate-x-px fill-current" />
           </span>
-          <span className="rounded-full bg-blue-600 px-3.5 py-1.5 text-sm font-semibold">Resume</span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[1.05rem] font-semibold">{active ? "Resume workout" : "Start workout"}</span>
+            <span className="block truncate text-sm text-white/60">{active ? active.log.name : next ? next.name : "Empty workout"}</span>
+          </span>
         </button>
-      )}
+        {!active && (
+          <button onClick={() => start()} className="mt-2.5 w-full text-center text-sm font-medium text-blue-600">
+            Start an empty workout
+          </button>
+        )}
+      </div>
 
-      {plan && (
-        <>
-          <SectionLabel action={<span className="text-xs text-slate">Week {planWeek(plan.startsAt, plan.weeks)} of {plan.weeks}</span>}>
-            From {coach?.name ?? "your coach"}
-          </SectionLabel>
-          <div className="px-5 pb-3">
-            <p className="font-medium text-graphite">{plan.title}</p>
-            {plan.note && <p className="mt-1 border-l-2 border-blue-600 pl-3 text-sm leading-snug text-slate">“{plan.note}”</p>}
-          </div>
-          <Group>{fromCoach.map(routineRow)}</Group>
-        </>
-      )}
-
-      <SectionLabel>My routines</SectionLabel>
+      {/* 2. My workouts: coach-assigned and own routines in one list */}
+      <SectionLabel>My workouts</SectionLabel>
       <Group>
-        {mine.map(routineRow)}
-        <Row onClick={() => start()} title="Empty workout" subtitle="Add exercises as you go" chevron={false} leading={<Plus className="size-5 text-blue-600" />} />
+        {workouts.map((r) => {
+          const last = lastDoneRoutine(state, r.id);
+          const by = r.source === "trainer" ? `By ${coach?.name ?? "your coach"}` : "Your workout";
+          return (
+            <Row
+              key={r.id}
+              href={`/app/training/routines/${r.id}`}
+              title={r.name}
+              subtitle={`${by} · ${last ? `last ${fmtDay(last.startedAt)}` : "not done yet"}`}
+              chevron={false}
+              trailing={
+                <button
+                  type="button"
+                  onClick={(e) => { e.preventDefault(); start(r.id); }}
+                  aria-label={`Start ${r.name}`}
+                  disabled={Boolean(active)}
+                  className="grid size-9 shrink-0 place-items-center rounded-full bg-blue-600 text-white transition-colors hover:bg-blue-700 disabled:bg-slate/30"
+                >
+                  <Play className="size-4 translate-x-px fill-current" />
+                </button>
+              }
+            />
+          );
+        })}
+        {/* 3. Create a workout (the exercise library opens from here) */}
+        <Row href="/app/training/routines/new" leading={<Plus className="size-5 text-blue-600" />} title={<span className="text-blue-600">Create a workout</span>} />
       </Group>
 
-      <SectionLabel>Explore</SectionLabel>
-      <Group>
-        <Row href="/app/training/exercises" leading={<BookOpen className="size-5 text-slate" strokeWidth={1.7} />} title="Exercise library" subtitle={`${exercises.length} exercises with technique cues`} />
-        <Row href="/app/training/records" leading={<Trophy className="size-5 text-slate" strokeWidth={1.7} />} title="Records & progress" subtitle="Personal bests and progression charts" />
-        <Row href="/app/training/history" leading={<History className="size-5 text-slate" strokeWidth={1.7} />} title="Workout history" subtitle={`${logs.length} sessions logged`} />
-      </Group>
-
-      <SectionLabel action={<Link href="/app/training/history" className="text-sm font-medium text-blue-600">See all</Link>}>
-        Recent
-      </SectionLabel>
-      <Group>
-        {logs.slice(0, 3).map((l) => (
-          <Row
-            key={l.id}
-            href={`/app/training/history/${l.id}`}
-            title={l.name}
-            subtitle={`${fmtDay(l.startedAt)} · ${durationMin(l)} min · ${formatVolume(volumeOf(l))}`}
-            trailing={l.prs?.length ? <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">{l.prs.length} PR</span> : undefined}
-          />
-        ))}
+      {/* 4 + 5. Look back */}
+      <Group className="mt-8">
+        <Row href="/app/training/history" leading={<History className="size-5 text-slate" strokeWidth={1.7} />} title="Workout history" />
+        <Row href="/app/training/records" leading={<LineChart className="size-5 text-slate" strokeWidth={1.7} />} title="My progress" />
       </Group>
 
       <p className="mt-8 px-5 text-center text-[0.7rem] text-slate/80">Sample training data for the demo</p>
