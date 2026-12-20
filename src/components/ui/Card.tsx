@@ -6,7 +6,7 @@ export function Card({ className, interactive, ...props }: ComponentProps<"div">
     <div
       className={cn(
         "rounded-card border border-line bg-ink-700 shadow-card",
-        interactive && "transition-colors hover:border-line-strong hover:bg-ink-600",
+        interactive && "transition-[background-color,border-color,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-line-strong hover:bg-ink-600",
         className,
       )}
       {...props}

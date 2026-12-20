@@ -109,11 +109,11 @@
   /* Cards get a really soft blue glow around the whole border on hover (CSS only) */
   .led-hover {
     border-radius: var(--radius-card, 1.25rem);
-    transition: box-shadow 0.35s ease, border-color 0.35s ease;
+    transition: box-shadow 0.7s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .led-hover:hover {
-    border-color: rgb(111 157 255 / 0.35);
-    box-shadow: 0 0 0 1px rgb(111 157 255 / 0.18), 0 0 28px -6px rgb(47 107 255 / 0.35);
+    border-color: rgb(111 157 255 / 0.22);
+    box-shadow: 0 0 32px -10px rgb(47 107 255 / 0.28);
   }
   /* Smooth charcoal backdrop: soft light from above, like the gym's LED ceiling.
      Pure CSS gradients: no image, no noise. */

@@ -137,7 +137,7 @@ export default function HomePage() {
           </div>
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {gym.amenities.map((a) => (
-              <Card key={a.id} interactive className="led-hover bg-ink-800/80 p-7">
+              <Card key={a.id} interactive className="led-hover bg-ink-800/80 p-7 hover:border-blue-400/20">
                 <span className="grid size-12 place-items-center rounded-xl bg-blue-500/10 text-blue-400 ring-1 ring-blue-500/25">
                   <Icon name={a.icon} className="size-5" />
                 </span>
@@ -169,7 +169,7 @@ export default function HomePage() {
                   src={t.photo}
                   alt={t.name}
                   sizes="(max-width: 768px) 50vw, 25vw"
-                  className="aspect-[3/4] transition-[box-shadow,border-color] duration-300 group-hover:border-blue-400/35 group-hover:shadow-[0_0_0_1px_rgb(111_157_255/0.18),0_0_28px_-6px_rgb(47_107_255/0.35)]"
+                  className="aspect-[3/4] transition-[box-shadow,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:border-blue-400/20 group-hover:shadow-[0_0_32px_-10px_rgb(47_107_255/0.28)]"
                   imgClassName="grayscale transition duration-500 group-hover:grayscale-0"
                 >
                   {/* short bio slides up on hover (desktop); hidden on touch screens to keep it clean */}
