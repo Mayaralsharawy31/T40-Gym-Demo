@@ -7,7 +7,7 @@ import { seedPlans as plans, trainers, weeklyTimetable } from "./gym";
  * generator keeps the numbers identical across resets.
  */
 
-export const DEMO_STATE_VERSION = 3;
+export const DEMO_STATE_VERSION = 4;
 export const DEMO_MEMBER_ID = "mem-001";
 export const DEMO_EMPLOYEE_ID = "emp-owner";
 
@@ -45,7 +45,7 @@ function buildMembers(now: Date, rand: () => number): Member[] {
       planId: "plan-hybrid",
       status: "active",
       membershipEndsAt: at(now, 18),
-      trainerId: "tr-farah",
+      trainerId: "tr-lina",
       goals: ["Build muscle", "Improve mobility"],
       stats: { weightKg: 61.4, bodyFatPct: 23.1, streakDays: 9, totalVisits: 124 },
     },
@@ -70,7 +70,7 @@ function buildMembers(now: Date, rand: () => number): Member[] {
       planId: plans.filter((p) => p.active)[Math.floor(rand() * 3)].id,
       status,
       membershipEndsAt: at(now, endsIn),
-      trainerId: rand() < 0.3 ? ["tr-omar", "tr-karim", "tr-nour", "tr-salma"][Math.floor(rand() * 4)] : undefined,
+      trainerId: rand() < 0.3 ? ["tr-adam", "tr-karim", "tr-nour", "tr-salma"][Math.floor(rand() * 4)] : undefined,
       goals: [GOALS[Math.floor(rand() * GOALS.length)]],
       stats: {
         weightKg: Math.round((female ? 55 : 72) + rand() * 25),
@@ -198,9 +198,9 @@ function buildLeads(now: Date): Lead[] {
 function buildPTBookings(now: Date, members: Member[], rand: () => number): PTBooking[] {
   const focuses = ["Strength technique", "Fat loss", "Mobility", "Hypertrophy", "Conditioning", "Posture"];
   const list: PTBooking[] = [
-    { id: "pt-1", memberId: DEMO_MEMBER_ID, trainerId: "tr-farah", startsAt: at(now, -6, "18:00"), durationMin: 60, focus: "Glutes & core", status: "completed", createdAt: at(now, -9) },
-    { id: "pt-2", memberId: DEMO_MEMBER_ID, trainerId: "tr-farah", startsAt: at(now, -2, "18:00"), durationMin: 60, focus: "Lower body strength", status: "completed", createdAt: at(now, -5) },
-    { id: "pt-3", memberId: DEMO_MEMBER_ID, trainerId: "tr-farah", startsAt: at(now, 2, "18:00"), durationMin: 60, focus: "Upper body", status: "confirmed", createdAt: at(now, -1) },
+    { id: "pt-1", memberId: DEMO_MEMBER_ID, trainerId: "tr-lina", startsAt: at(now, -6, "18:00"), durationMin: 60, focus: "Glutes & core", status: "completed", createdAt: at(now, -9) },
+    { id: "pt-2", memberId: DEMO_MEMBER_ID, trainerId: "tr-lina", startsAt: at(now, -2, "18:00"), durationMin: 60, focus: "Lower body strength", status: "completed", createdAt: at(now, -5) },
+    { id: "pt-3", memberId: DEMO_MEMBER_ID, trainerId: "tr-lina", startsAt: at(now, 2, "18:00"), durationMin: 60, focus: "Upper body", status: "confirmed", createdAt: at(now, -1) },
   ];
   const withTrainer = members.filter((m) => m.trainerId && m.id !== DEMO_MEMBER_ID);
   let n = 4;
@@ -293,7 +293,7 @@ export function createSeedState(now = new Date()): DemoState {
     payments: buildPayments(now, members, rand),
     leads: buildLeads(now),
     announcements: [
-      { id: "an-1", title: "Hybrid X is back this week", body: "Sunday, Tuesday and Thursday at 5:00 PM with Coach Omar & Coach Farah. Book early, spots are limited.", createdAt: at(now, -1), pinned: true },
+      { id: "an-1", title: "Hybrid X is back this week", body: "Sunday, Tuesday and Thursday at 5:00 PM with Coach Adam & Coach Lina. Book early, spots are limited.", createdAt: at(now, -1), pinned: true },
       { id: "an-2", title: "Cold weather? Stay active.", body: "A little workout can turn your whole day around. Your body will thank you.", createdAt: at(now, -4) },
     ],
     offers: [
@@ -306,7 +306,7 @@ export function createSeedState(now = new Date()): DemoState {
         id: "wp-1",
         memberId: DEMO_MEMBER_ID,
         title: "Lean Strength · Phase 2",
-        assignedBy: "tr-farah",
+        assignedBy: "tr-lina",
         days: [
           { day: "Day A", focus: "Lower body", exercises: [{ name: "Back squat", sets: 4, reps: "8" }, { name: "Romanian deadlift", sets: 3, reps: "10" }, { name: "Walking lunges", sets: 3, reps: "12 / leg" }, { name: "Hip thrust", sets: 3, reps: "12" }] },
           { day: "Day B", focus: "Upper body", exercises: [{ name: "Incline DB press", sets: 4, reps: "10" }, { name: "Lat pulldown", sets: 4, reps: "10" }, { name: "Seated row", sets: 3, reps: "12" }, { name: "Lateral raise", sets: 3, reps: "15" }] },

@@ -79,7 +79,7 @@ Also built: `/design` ✅, the design-system reference (not part of the client d
 ## Demo data policy
 
 - Confirmed from @t40_gym Instagram: name, tagline, motto, address, map link, 13.8K community,
-  Hybrid X (Sun/Tue/Thu 5 PM, Coach Omar & Coach Farah), Sculpt Pilates, Open Gym, Nutrition Clinic 20% member discount,
+  Hybrid X (Sun/Tue/Thu 5 PM, sample coaches), Sculpt Pilates, Open Gym, Nutrition Clinic 20% member discount,
   ASC sporting club offer (2 free visits, 25% off Open Gym monthly).
 - Everything else is placeholder and flagged in code with `demo: true` (or `gym.demoFields`),
   and on screen with the amber **DEMO DATA** tag: package prices, coach details, other classes and times,
@@ -103,5 +103,5 @@ Each phase ends with something we can click through.
 
 - Official logo files (SVG/PNG), photos and videos.
 - Real packages and prices, freeze rules, PT pricing.
-- Coach names, photos and bios beyond Coach Omar and Coach Farah.
+- All coach names, roles, photos and bios (sample data until T40 provides its team).
 - Opening hours, phone and WhatsApp number.

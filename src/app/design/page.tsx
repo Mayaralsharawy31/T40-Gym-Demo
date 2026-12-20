@@ -104,7 +104,7 @@ export default function DesignSystemPage() {
             <Card>
               <CardHeader><CardTitle>Hybrid X</CardTitle><Badge tone="blue">5:00 PM</Badge></CardHeader>
               <CardBody className="flex items-center gap-3 text-sm text-steel-300">
-                <Dumbbell className="size-4 text-blue-400" /> Coach Omar · Studio A · 4 spots left
+                <Dumbbell className="size-4 text-blue-400" /> Coach Adam · Studio A · 4 spots left
               </CardBody>
             </Card>
           </div>

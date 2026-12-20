@@ -99,8 +99,8 @@ export const seedPlans: MembershipPlan[] = [
 ];
 
 export const trainers: Trainer[] = [
-  { id: "tr-omar", name: "Coach Omar", role: "Head Coach · Hybrid X", specialties: ["Hybrid training", "Strength", "Conditioning"], bio: "Leads the Hybrid X program, blending strength and conditioning into high-energy sessions.", yearsExperience: 8, rating: 4.9, initials: "OM", accent: "blue" , ptPricePerSession: 450, demo: true, photo: "/images/trainer-1.jpg" },
-  { id: "tr-farah", name: "Coach Farah", role: "Coach · Hybrid X & Pilates", specialties: ["Pilates", "Core", "Mobility"], bio: "Co-leads Hybrid X and runs Sculpt Pilates with a focus on form and control.", yearsExperience: 6, rating: 4.9, initials: "FA", accent: "white" , ptPricePerSession: 450, demo: true, photo: "/images/member-lift.jpg" },
+  { id: "tr-adam", name: "Coach Adam", role: "Head Coach · Hybrid X", specialties: ["Hybrid training", "Strength", "Conditioning"], bio: "Leads the Hybrid X program, blending strength and conditioning into high-energy sessions.", yearsExperience: 8, rating: 4.9, initials: "OM", accent: "blue" , ptPricePerSession: 450, demo: true, photo: "/images/trainer-1.jpg" },
+  { id: "tr-lina", name: "Coach Lina", role: "Coach · Hybrid X & Pilates", specialties: ["Pilates", "Core", "Mobility"], bio: "Co-leads Hybrid X and runs Sculpt Pilates with a focus on form and control.", yearsExperience: 6, rating: 4.9, initials: "FA", accent: "white" , ptPricePerSession: 450, demo: true, photo: "/images/member-lift.jpg" },
   { id: "tr-karim", name: "Coach Karim", role: "Strength & Hypertrophy", specialties: ["Bodybuilding", "Powerlifting"], bio: "Competitive physique athlete who builds structured hypertrophy programs.", yearsExperience: 10, rating: 4.8, initials: "KA", accent: "steel" , ptPricePerSession: 400, demo: true, photo: "/images/trainer-3.jpg" },
   { id: "tr-nour", name: "Coach Nour", role: "HIIT & Cardio", specialties: ["HIIT", "Fat loss", "Endurance"], bio: "Brings the energy to every HIIT session and treadmill challenge.", yearsExperience: 5, rating: 4.7, initials: "NO", accent: "blue" , ptPricePerSession: 400, demo: true, photo: "/images/trainer-4.jpg" },
   { id: "tr-youssef", name: "Coach Youssef", role: "Boxing & Functional", specialties: ["Boxing", "Functional training"], bio: "Former amateur boxer focused on footwork, power and conditioning.", yearsExperience: 7, rating: 4.8, initials: "YO", accent: "steel" , ptPricePerSession: 400, demo: true },
@@ -108,8 +108,8 @@ export const trainers: Trainer[] = [
 ];
 
 export const classes: GymClass[] = [
-  { id: "cls-hybridx", name: "Hybrid X", category: "HIIT", description: "T40's signature class: strength meets conditioning.", durationMin: 60, intensity: "High", trainerIds: ["tr-omar", "tr-farah"], image: "/images/class-ropes.jpg" },
-  { id: "cls-pilates", name: "Sculpt Pilates", category: "Pilates", description: "Mat-based pilates to build core strength and control.", durationMin: 50, intensity: "Medium", trainerIds: ["tr-farah", "tr-salma"], image: "/images/class-mobility.jpg" },
+  { id: "cls-hybridx", name: "Hybrid X", category: "HIIT", description: "T40's signature class: strength meets conditioning.", durationMin: 60, intensity: "High", trainerIds: ["tr-adam", "tr-lina"], image: "/images/class-ropes.jpg" },
+  { id: "cls-pilates", name: "Sculpt Pilates", category: "Pilates", description: "Mat-based pilates to build core strength and control.", durationMin: 50, intensity: "Medium", trainerIds: ["tr-lina", "tr-salma"], image: "/images/class-mobility.jpg" },
   { id: "cls-strength", name: "Strength Lab", category: "Strength", description: "Coached barbell and dumbbell strength session.", durationMin: 60, intensity: "Medium", trainerIds: ["tr-karim"] , demo: true, image: "/images/class-barbell.jpg" },
   { id: "cls-hiit", name: "HIIT Burn", category: "Cardio", description: "Fast intervals on treadmills, bikes and the floor.", durationMin: 45, intensity: "High", trainerIds: ["tr-nour"] , demo: true, image: "/images/facility-cardio.jpg" },
   { id: "cls-boxing", name: "Box Fit", category: "Boxing", description: "Pads, bags and conditioning rounds.", durationMin: 50, intensity: "High", trainerIds: ["tr-youssef"] , demo: true, image: "/images/trial-chalk.jpg" },
@@ -122,12 +122,12 @@ export const classes: GymClass[] = [
  * Hybrid X on Sun/Tue/Thu at 5 PM is from Instagram.
  */
 export const weeklyTimetable: { classId: string; trainerId: string; weekday: number; time: string; capacity: number; room: string; demo?: boolean }[] = [
-  { classId: "cls-hybridx", trainerId: "tr-omar", weekday: 0, time: "17:00", capacity: 16, room: "Studio A" },
-  { classId: "cls-hybridx", trainerId: "tr-farah", weekday: 2, time: "17:00", capacity: 16, room: "Studio A" },
-  { classId: "cls-hybridx", trainerId: "tr-omar", weekday: 4, time: "17:00", capacity: 16, room: "Studio A" },
-  { classId: "cls-pilates", trainerId: "tr-farah", weekday: 1, time: "10:00", capacity: 12, room: "Studio B", demo: true },
+  { classId: "cls-hybridx", trainerId: "tr-adam", weekday: 0, time: "17:00", capacity: 16, room: "Studio A" },
+  { classId: "cls-hybridx", trainerId: "tr-lina", weekday: 2, time: "17:00", capacity: 16, room: "Studio A" },
+  { classId: "cls-hybridx", trainerId: "tr-adam", weekday: 4, time: "17:00", capacity: 16, room: "Studio A" },
+  { classId: "cls-pilates", trainerId: "tr-lina", weekday: 1, time: "10:00", capacity: 12, room: "Studio B", demo: true },
   { classId: "cls-pilates", trainerId: "tr-salma", weekday: 3, time: "19:00", capacity: 12, room: "Studio B", demo: true },
-  { classId: "cls-pilates", trainerId: "tr-farah", weekday: 6, time: "11:00", capacity: 12, room: "Studio B", demo: true },
+  { classId: "cls-pilates", trainerId: "tr-lina", weekday: 6, time: "11:00", capacity: 12, room: "Studio B", demo: true },
   { classId: "cls-strength", trainerId: "tr-karim", weekday: 1, time: "19:00", capacity: 10, room: "Strength Zone", demo: true },
   { classId: "cls-strength", trainerId: "tr-karim", weekday: 3, time: "08:00", capacity: 10, room: "Strength Zone", demo: true },
   { classId: "cls-hiit", trainerId: "tr-nour", weekday: 0, time: "08:00", capacity: 14, room: "Cardio Deck", demo: true },

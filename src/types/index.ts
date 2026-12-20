@@ -56,7 +56,7 @@ export interface Trainer {
   rating: number;
   initials: string;
   accent: "blue" | "steel" | "white";
-  /** true = details are placeholders. Only the names Coach Omar & Coach Farah are confirmed (Instagram). */
+  /** true = sample coach (name, role, bio and photo are placeholders until T40 provides its team). */
   demo?: boolean;
   ptPricePerSession: number;
   /** Illustrative stock photo from /public/images (not the real coach). */

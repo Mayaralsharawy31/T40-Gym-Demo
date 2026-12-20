@@ -4,6 +4,7 @@ import { buttonClasses } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { DemoPhoto } from "@/components/shared/DemoPhoto";
 import { SmartLink } from "@/components/shared/SmartLink";
+import { DemoTag } from "@/components/shared/DemoTag";
 import { classes, gym, trainers, weeklyTimetable } from "@/data/gym";
 
 const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -25,8 +26,8 @@ function scheduleFor(classId: string) {
 }
 
 const signature = [
-  { id: "cls-hybridx", title: ["Hybrid", "X"], coaches: "Coach Omar & Coach Farah" },
-  { id: "cls-pilates", title: ["Sculpt", "Pilates"], coaches: "Coach Farah" },
+  { id: "cls-hybridx", title: ["Hybrid", "X"], coaches: "Coach Adam & Coach Lina" },
+  { id: "cls-pilates", title: ["Sculpt", "Pilates"], coaches: "Coach Lina" },
 ];
 
 const team = trainers.filter((t) => t.photo).slice(0, 4);
@@ -153,7 +154,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-28">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p className="text-eyebrow mb-4 flex items-center gap-3"><span className="h-px w-8 bg-blue-500" />Meet the team</p>
+              <p className="text-eyebrow mb-4 flex items-center gap-3"><span className="h-px w-8 bg-blue-500" />Meet the team<DemoTag label="Sample coaches" className="ml-0 normal-case tracking-normal" /></p>
               <h2 className="text-display text-5xl md:text-7xl">Behind every transformation</h2>
             </div>
             <SmartLink href="/trainers" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-400 hover:text-blue-300">
