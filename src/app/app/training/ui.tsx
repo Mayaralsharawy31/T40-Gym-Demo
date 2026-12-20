@@ -89,7 +89,7 @@ export function Chip({ active, children, onClick }: { active?: boolean; children
       onClick={onClick}
       className={cn(
         "shrink-0 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors",
-        active ? "border-graphite bg-graphite text-white" : "border-hairline bg-white text-graphite hover:border-slate/40",
+        active ? "border-blue-200 bg-blue-50 text-blue-700" : "border-hairline bg-white text-graphite hover:border-slate/40",
       )}
     >
       {children}

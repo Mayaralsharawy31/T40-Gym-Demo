@@ -39,14 +39,14 @@ export default function TrainingHome() {
       <div className="mt-5 px-5">
         <button
           onClick={() => start(next?.id)}
-          className="flex w-full items-center gap-4 rounded-xl bg-graphite px-4 py-4 text-left text-white transition-colors hover:bg-black"
+          className="flex w-full items-center gap-4 rounded-xl border border-blue-100 bg-blue-50 px-4 py-4 text-left text-graphite transition-colors hover:bg-blue-100/70"
         >
-          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-blue-600">
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-blue-600 text-white">
             <Play className="size-5 translate-x-px fill-current" />
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-[1.05rem] font-semibold">{active ? "Resume workout" : "Start workout"}</span>
-            <span className="block truncate text-sm text-white/60">{active ? active.log.name : next ? next.name : "Empty workout"}</span>
+            <span className="block truncate text-sm text-slate">{active ? active.log.name : next ? next.name : "Empty workout"}</span>
           </span>
         </button>
         {!active && (
