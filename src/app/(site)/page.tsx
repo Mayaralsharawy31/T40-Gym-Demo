@@ -1,5 +1,4 @@
 import { ArrowRight } from "lucide-react";
-import { Card } from "@/components/ui";
 import { buttonClasses } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { DemoPhoto } from "@/components/shared/DemoPhoto";
@@ -12,6 +11,12 @@ import { scheduleFor } from "@/lib/schedule";
 const signature = [
   { id: "cls-hybridx", title: ["Hybrid", "X"], coaches: "Coach Adam & Coach Lina" },
   { id: "cls-pilates", title: ["Sculpt", "Pilates"], coaches: "Coach Lina" },
+];
+
+const facilityPhotos = [
+  { src: "/images/facility-hall.jpg", alt: "Training floor", label: "Training floor" },
+  { src: "/images/facility-rack.jpg", alt: "Squat racks", label: "Strength zone" },
+  { src: "/images/facility-cardio.jpg", alt: "Cardio machines", label: "Cardio deck" },
 ];
 
 const team = trainers.filter((t) => t.photo).slice(0, 4);
@@ -41,10 +46,10 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-ink-950/40" />
         <div className="relative mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-40">
           <div className="max-w-2xl animate-fade-up">
-            <p className="text-eyebrow mb-6">{gym.address.area} · {gym.address.city}</p>
+            <p className="text-eyebrow mb-6">T40 Gym</p>
             <h1 className="text-display text-6xl md:text-8xl">
-              Accentuate <br />
-              your <span className="text-blue-400 text-glow">uniqueness</span>
+              Built to <br />
+              <span className="text-blue-400 text-glow">Be Different</span>
             </h1>
             <p className="mt-6 max-w-lg text-lg text-steel-200">{gym.motto} Open gym, signature classes and expert coaching under one roof.</p>
             <div className="mt-10 flex flex-wrap gap-3">
@@ -60,19 +65,16 @@ export default function HomePage() {
       </section>
 
       {/* SIGNATURE CLASSES: poster-style cards, like T40's class posts */}
-      <section className="led-divider bg-ink-800">
-        <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-28">
+      <section className="bg-ink-900">
+        <div className="mx-auto max-w-7xl px-5 py-18 md:px-8 md:py-20">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="text-eyebrow mb-4 flex items-center gap-3"><span className="h-px w-8 bg-blue-500" />Signature classes</p>
-              <h2 className="text-display text-5xl md:text-7xl">Train the T40 way</h2>
-            </div>
+            <h2 className="text-display text-5xl md:text-7xl">Train the T40 way</h2>
             <SmartLink href="/classes" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-400 hover:text-blue-300">
               Full timetable <ArrowRight className="size-4" />
             </SmartLink>
           </div>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
             {signature.map((sig) => {
               const cls = classes.find((c) => c.id === sig.id)!;
               const sched = scheduleFor(sig.id);
@@ -109,44 +111,47 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* WHAT'S INSIDE: on a subtle stone texture, like the marble logo wall */}
-      <section className="led-divider bg-stone">
-        <div className="mx-auto max-w-7xl px-5 py-28 md:px-8">
+      {/* WHAT'S INSIDE: photo-led, one large image with two smaller ones and a quiet list */}
+      <section className="bg-ink-900">
+        <div className="mx-auto max-w-7xl px-5 py-18 md:px-8 md:py-20">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="text-eyebrow mb-4 flex items-center gap-3"><span className="h-px w-8 bg-blue-500" />What&apos;s inside</p>
-              <h2 className="text-display text-5xl md:text-7xl">Built for every goal</h2>
-            </div>
+            <h2 className="text-display text-5xl md:text-7xl">Built for every goal</h2>
             <p className="max-w-md leading-relaxed text-steel-300">From open gym to coached classes and nutrition support, everything you need to train with purpose.</p>
           </div>
-          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {gym.amenities.map((a) => (
-              <Card key={a.id} interactive className="led-hover bg-ink-800/80 p-7 hover:border-blue-400/28">
-                <span className="grid size-12 place-items-center rounded-xl bg-blue-500/10 text-blue-400 ring-1 ring-blue-500/25">
-                  <Icon name={a.icon} className="size-5" />
-                </span>
-                <h3 className="mt-6 font-display text-2xl font-bold uppercase tracking-tight">{a.title}</h3>
-                <p className="mt-2 leading-relaxed text-steel-300">{a.description}</p>
-              </Card>
-            ))}
+          <div className="mt-10 grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:items-stretch">
+            <div className="grid auto-rows-[10rem] grid-cols-2 gap-3 md:auto-rows-[12rem] md:gap-4">
+              {facilityPhotos.map((f, i) => (
+                <DemoPhoto key={f.src} src={f.src} alt={f.alt} sizes="(max-width: 1024px) 50vw, 30vw" className={i === 0 ? "col-span-2 h-full" : "h-full"}>
+                  <span className="absolute bottom-3 left-3 rounded-full bg-ink-950/70 px-3 py-1 text-xs font-medium backdrop-blur">{f.label}</span>
+                </DemoPhoto>
+              ))}
+            </div>
+            <ul className="flex flex-col justify-center divide-y divide-line">
+              {gym.amenities.map((a) => (
+                <li key={a.id} className="flex gap-4 py-4 first:pt-0 last:pb-0">
+                  <Icon name={a.icon} className="mt-1 size-5 shrink-0 text-blue-400" />
+                  <div>
+                    <h3 className="font-display text-2xl font-bold uppercase tracking-tight">{a.title}</h3>
+                    <p className="mt-0.5 text-sm leading-relaxed text-steel-300">{a.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
       {/* MEET THE TEAM */}
-      <section className="led-divider bg-ink-800">
-        <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-28">
+      <section className="bg-ink-900">
+        <div className="mx-auto max-w-7xl px-5 py-18 md:px-8 md:py-20">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="text-eyebrow mb-4 flex items-center gap-3"><span className="h-px w-8 bg-blue-500" />Meet the team<DemoTag label="Sample coaches" className="ml-0 normal-case tracking-normal" /></p>
-              <h2 className="text-display text-5xl md:text-7xl">Behind every transformation</h2>
-            </div>
+            <h2 className="text-display text-5xl md:text-7xl">Behind every transformation<DemoTag label="Sample coaches" className="ml-3 font-sans text-xs normal-case tracking-normal" /></h2>
             <SmartLink href="/trainers" className="inline-flex items-center gap-2 text-sm font-semibold text-blue-400 hover:text-blue-300">
               All coaches <ArrowRight className="size-4" />
             </SmartLink>
           </div>
 
-          <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
+          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
             {team.map((t) => (
               <SmartLink key={t.id} href="/trainers" className="group block">
                 <DemoPhoto
@@ -173,7 +178,7 @@ export default function HomePage() {
       <HomeOffers />
 
       {/* CLOSING CTA */}
-      <section className="led-divider relative overflow-hidden bg-ink-950">
+      <section className="relative overflow-hidden bg-ink-950">
         <DemoPhoto
           src="/images/strength-back.jpg"
           alt="Athlete training"
@@ -184,7 +189,7 @@ export default function HomePage() {
           imgClassName="object-center opacity-40"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/80 to-ink-950/40" />
-        <div className="relative mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+        <div className="relative mx-auto max-w-7xl px-5 py-18 md:px-8 md:py-24">
           <h2 className="text-display max-w-3xl text-5xl md:text-7xl">Your first session is <span className="text-blue-400 text-glow">on us</span></h2>
           <p className="mt-5 max-w-lg text-lg text-steel-200">Come see the space, meet a coach and train with us. No commitment.</p>
           <div className="mt-10 flex flex-wrap gap-3">

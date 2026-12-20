@@ -61,7 +61,7 @@ export function TrialForm() {
   if (done) {
     return (
       <section className="led-divider bg-ink-900">
-        <div className="mx-auto max-w-2xl px-5 py-20 md:py-24">
+        <div className="mx-auto max-w-2xl px-5 py-14 md:py-18">
           <Confirmation
             title="Your trial is booked"
             reference={refFrom(done.id)}
@@ -79,7 +79,7 @@ export function TrialForm() {
 
   return (
     <section className="led-divider bg-ink-900">
-      <form onSubmit={submit} noValidate className="mx-auto max-w-3xl space-y-12 px-5 py-16 md:px-8 md:py-20">
+      <form onSubmit={submit} noValidate className="mx-auto max-w-3xl space-y-12 px-5 py-12 md:px-8 md:py-16">
         {/* 1. Activity */}
         <fieldset>
           <legend className="text-eyebrow mb-5">1 · What would you like to try?</legend>

@@ -26,7 +26,7 @@ export function OffersList() {
   return (
     <>
       <section className="led-divider bg-ink-900">
-        <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2 className="text-display text-4xl md:text-5xl">Current promotions</h2>
             <p className="text-sm text-steel-400">All offers on this page are samples until T40 confirms them<DemoTag /></p>
@@ -48,8 +48,8 @@ export function OffersList() {
         </div>
       </section>
 
-      <section className="led-divider bg-ink-800">
-        <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
+      <section className="led-divider bg-ink-900">
+        <div className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
           <h2 className="text-display text-4xl md:text-5xl">Partner discounts</h2>
           <p className="mt-3 max-w-xl text-steel-300">Show your member QR code at our partners. Partner names are placeholders until T40 confirms its partnerships.</p>
           <div className="mt-8 divide-y divide-line border-y border-line">
@@ -68,7 +68,7 @@ export function OffersList() {
       </section>
 
       <section className="led-divider bg-ink-900">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:px-8 md:py-20 lg:grid-cols-[1fr_1.3fr]">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-12 md:px-8 md:py-16 lg:grid-cols-[1fr_1.3fr]">
           <div>
             <h2 className="text-display text-4xl md:text-5xl">Member benefits</h2>
             <p className="mt-3 max-w-md text-steel-300">Included with every membership, plus exclusive offers in the member app.</p>

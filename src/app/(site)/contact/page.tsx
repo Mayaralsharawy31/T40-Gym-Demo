@@ -25,7 +25,7 @@ export default function ContactPage() {
       <PageIntro eyebrow="Contact" title={<>Come <span className="text-blue-400">say hi</span></>} lead="Visit us in Kafr Abdou, message us on WhatsApp or send a question below." />
 
       <section className="led-divider bg-ink-900">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:px-8 md:py-20 lg:grid-cols-[1fr_1.15fr]">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-12 md:px-8 md:py-16 lg:grid-cols-[1fr_1.15fr]">
           <div className="space-y-10">
             <div>
               <p className="text-eyebrow flex items-center gap-2"><MapPin className="size-4 text-blue-400" />Address</p>
@@ -66,8 +66,8 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="led-divider bg-ink-800">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:px-8 md:py-20 lg:grid-cols-2">
+      <section className="led-divider bg-ink-900">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-12 md:px-8 md:py-16 lg:grid-cols-2">
           <div>
             <h2 className="text-display text-4xl md:text-5xl">Send a message</h2>
             <p className="mt-3 text-steel-300">We usually reply within a few hours during opening times.</p>

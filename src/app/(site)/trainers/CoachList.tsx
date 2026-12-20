@@ -20,7 +20,7 @@ export function CoachList() {
 
   return (
     <section className="led-divider bg-ink-900">
-      <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
+      <div className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
         <p className="text-sm text-steel-400">Names, photos and profiles are sample data until T40 shares its team<DemoTag /></p>
         <div className="mt-8 divide-y divide-line border-y border-line">
           {trainers.map((t) => {

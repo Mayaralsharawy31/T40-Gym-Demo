@@ -33,7 +33,7 @@ export default function AboutPage() {
 
       {/* Values */}
       <section className="led-divider bg-ink-900">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-3 md:px-8 md:py-20">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 md:grid-cols-3 md:px-8 md:py-16">
           {VALUES.map(([t, d], i) => (
             <div key={t}>
               <p className="font-display text-5xl font-bold text-blue-400/80">0{i + 1}</p>
@@ -45,8 +45,8 @@ export default function AboutPage() {
       </section>
 
       {/* Facilities */}
-      <section className="led-divider bg-ink-800">
-        <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
+      <section className="led-divider bg-ink-900">
+        <div className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="text-display text-4xl md:text-6xl">Facilities & equipment</h2>
             <p className="max-w-md text-sm text-steel-400">Illustrative photos. They will be replaced with T40&apos;s own photography.</p>
@@ -68,7 +68,7 @@ export default function AboutPage() {
 
       {/* Community */}
       <section className="led-divider bg-ink-900">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-2 lg:items-center">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-12 md:px-8 md:py-18 lg:grid-cols-2 lg:items-center">
           <DemoPhoto src="/images/member-lift.jpg" alt="Member training with a coach" sizes="(max-width: 1024px) 100vw, 50vw" className="aspect-[4/3]" />
           <div>
             <h2 className="text-display text-4xl md:text-6xl">The T40 experience</h2>

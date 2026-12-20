@@ -88,7 +88,7 @@ export function JoinFlow() {
   if (done && plan) {
     return (
       <section className="led-divider bg-ink-900">
-        <div className="mx-auto max-w-2xl px-5 py-20 md:py-24">
+        <div className="mx-auto max-w-2xl px-5 py-14 md:py-18">
           <Confirmation
             title={done.payment ? "Payment received" : "Registration received"}
             reference={refFrom(done.id)}
@@ -110,7 +110,7 @@ export function JoinFlow() {
 
   return (
     <section className="led-divider bg-ink-900">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:px-8 md:py-20 lg:grid-cols-[1fr_20rem]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:px-8 md:py-16 lg:grid-cols-[1fr_20rem]">
         <div>
           {/* Steps */}
           <ol className="mb-10 flex gap-2">

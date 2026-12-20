@@ -42,7 +42,7 @@ export function ClassSchedule() {
   return (
     <>
       <section className="led-divider bg-ink-900">
-        <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
           {/* Day picker */}
           <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:mx-0 md:px-0">
             {days.map((d, i) => (
@@ -121,8 +121,8 @@ export function ClassSchedule() {
       </section>
 
       {/* Class catalogue */}
-      <section className="led-divider bg-ink-800">
-        <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-24">
+      <section className="led-divider bg-ink-900">
+        <div className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-18">
           <h2 className="text-display text-4xl md:text-5xl">Our classes</h2>
           <div className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {classes.map((c) => (

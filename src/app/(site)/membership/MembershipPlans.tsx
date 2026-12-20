@@ -35,7 +35,7 @@ export function MembershipPlans() {
   return (
     <>
       <section className="led-divider bg-ink-900">
-        <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
           <p className="text-sm text-steel-400">Prices and package details are sample data until T40 confirms them<DemoTag /></p>
           <div className={cn("mt-8 grid gap-5", plans.length >= 3 ? "lg:grid-cols-3" : "md:grid-cols-2")}>
             {plans.map((p) => (
@@ -66,8 +66,8 @@ export function MembershipPlans() {
       </section>
 
       {/* Comparison */}
-      <section className="led-divider bg-ink-800">
-        <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
+      <section className="led-divider bg-ink-900">
+        <div className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
           <h2 className="text-display text-4xl md:text-5xl">Compare packages</h2>
           <div className="-mx-5 mt-8 overflow-x-auto px-5 md:mx-0 md:px-0">
             <table className="w-full min-w-[36rem] text-left text-sm">
@@ -103,7 +103,7 @@ export function MembershipPlans() {
 
       {/* FAQ + CTA */}
       <section className="led-divider bg-ink-900">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:px-8 md:py-20 lg:grid-cols-[1fr_1.2fr]">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-12 md:px-8 md:py-16 lg:grid-cols-[1fr_1.2fr]">
           <div>
             <h2 className="text-display text-4xl md:text-5xl">Not sure yet?</h2>
             <p className="mt-4 max-w-md leading-relaxed text-steel-300">Try a session first. A coach will show you around and help you pick the right package.</p>
