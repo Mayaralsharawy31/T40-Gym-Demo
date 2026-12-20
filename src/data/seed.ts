@@ -1,0 +1,225 @@
+import type { Booking, CheckIn, ClassSession, DemoState, Lead, Member, Payment } from "@/types";
+import { plans, weeklyTimetable } from "./gym";
+
+/**
+ * Builds the initial demo state. Dates are generated relative to "now", so the
+ * demo always looks current whenever it is presented. A seeded random
+ * generator keeps the numbers identical across resets.
+ */
+
+export const DEMO_STATE_VERSION = 1;
+export const DEMO_MEMBER_ID = "mem-001";
+
+function rng(seed: number) {
+  let s = seed;
+  return () => {
+    s = (s * 1664525 + 1013904223) % 4294967296;
+    return s / 4294967296;
+  };
+}
+
+const DAY = 86_400_000;
+
+function at(base: Date, dayOffset: number, time = "09:00"): string {
+  const [h, m] = time.split(":").map(Number);
+  const d = new Date(base.getTime() + dayOffset * DAY);
+  d.setHours(h, m, 0, 0);
+  return d.toISOString();
+}
+
+const FIRST = ["Ahmed", "Mariam", "Youssef", "Nada", "Omar", "Salma", "Hassan", "Farida", "Karim", "Laila", "Mostafa", "Hana", "Ali", "Jana", "Seif", "Malak", "Tarek", "Rana", "Ziad", "Dina", "Adham", "Habiba", "Marwan", "Yasmin"];
+const LAST = ["Hassan", "Fathy", "Ibrahim", "El Sayed", "Mahmoud", "Nabil", "Adel", "Samir", "Khaled", "Mansour", "Ragab", "Saad"];
+const GOALS = ["Lose fat", "Build muscle", "Improve endurance", "Get stronger", "Improve mobility", "Stay consistent"];
+
+function buildMembers(now: Date, rand: () => number): Member[] {
+  const members: Member[] = [
+    {
+      id: DEMO_MEMBER_ID,
+      firstName: "Nour",
+      lastName: "Adel",
+      email: "nour.adel@example.com",
+      phone: "+20 101 234 5678",
+      gender: "female",
+      joinedAt: at(now, -210),
+      planId: "plan-hybrid",
+      status: "active",
+      membershipEndsAt: at(now, 18),
+      trainerId: "tr-farah",
+      goals: ["Build muscle", "Improve mobility"],
+      stats: { weightKg: 61.4, bodyFatPct: 23.1, streakDays: 9, totalVisits: 124 },
+    },
+  ];
+
+  for (let i = 2; i <= 160; i++) {
+    const female = i % 2 === 0;
+    const first = FIRST[(i * 7) % FIRST.length];
+    const last = LAST[(i * 5) % LAST.length];
+    const r = rand();
+    const status: Member["status"] = r < 0.78 ? "active" : r < 0.86 ? "frozen" : r < 0.95 ? "expired" : "pending";
+    const joinedDaysAgo = Math.floor(rand() * 400) + 5;
+    const endsIn = status === "expired" ? -Math.floor(rand() * 30) - 1 : Math.floor(rand() * 60) + 1;
+    members.push({
+      id: `mem-${String(i).padStart(3, "0")}`,
+      firstName: first,
+      lastName: last,
+      email: `${first}.${last}`.toLowerCase().replace(/\s/g, "") + `${i}@example.com`,
+      phone: `+20 1${Math.floor(rand() * 3)}${String(Math.floor(rand() * 1e8)).padStart(8, "0")}`,
+      gender: female ? "female" : "male",
+      joinedAt: at(now, -joinedDaysAgo),
+      planId: plans[Math.floor(rand() * plans.length)].id,
+      status,
+      membershipEndsAt: at(now, endsIn),
+      trainerId: rand() < 0.3 ? ["tr-omar", "tr-karim", "tr-nour", "tr-salma"][Math.floor(rand() * 4)] : undefined,
+      goals: [GOALS[Math.floor(rand() * GOALS.length)]],
+      stats: {
+        weightKg: Math.round((female ? 55 : 72) + rand() * 25),
+        bodyFatPct: Math.round((female ? 20 : 12) + rand() * 12),
+        streakDays: Math.floor(rand() * 20),
+        totalVisits: Math.floor(rand() * 200),
+      },
+    });
+  }
+  return members;
+}
+
+/** Sessions for last week, this week and next week from the timetable. */
+function buildSessions(now: Date): ClassSession[] {
+  const startOfWeek = new Date(now);
+  startOfWeek.setHours(0, 0, 0, 0);
+  startOfWeek.setDate(startOfWeek.getDate() - startOfWeek.getDay());
+
+  const sessions: ClassSession[] = [];
+  for (let week = -1; week <= 1; week++) {
+    for (const slot of weeklyTimetable) {
+      const dayOffset = week * 7 + slot.weekday;
+      const [h, m] = slot.time.split(":").map(Number);
+      const d = new Date(startOfWeek.getTime() + dayOffset * DAY);
+      d.setHours(h, m, 0, 0);
+      sessions.push({
+        id: `ses-${slot.classId.replace("cls-", "")}-${d.toISOString().slice(0, 13)}`,
+        classId: slot.classId,
+        trainerId: slot.trainerId,
+        startsAt: d.toISOString(),
+        capacity: slot.capacity,
+        room: slot.room,
+      });
+    }
+  }
+  return sessions.sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+}
+
+function buildBookings(now: Date, members: Member[], sessions: ClassSession[], rand: () => number): Booking[] {
+  const bookings: Booking[] = [];
+  let n = 1;
+  const active = members.filter((m) => m.status === "active");
+  for (const s of sessions) {
+    const past = new Date(s.startsAt) < now;
+    const fill = Math.floor(s.capacity * (0.4 + rand() * 0.55));
+    const picked = [...active].sort(() => rand() - 0.5).slice(0, fill);
+    for (const m of picked) {
+      if (m.id === DEMO_MEMBER_ID) continue; // demo member gets hand-picked bookings below
+      bookings.push({
+        id: `bk-${n++}`,
+        memberId: m.id,
+        sessionId: s.id,
+        status: past ? (rand() < 0.88 ? "attended" : "no-show") : "booked",
+        createdAt: new Date(new Date(s.startsAt).getTime() - 2 * DAY).toISOString(),
+      });
+    }
+  }
+  // The demo member: a couple of past Hybrid X / Pilates classes and one upcoming.
+  const mine = sessions.filter((s) => s.classId === "cls-hybridx" || s.classId === "cls-pilates");
+  const pastMine = mine.filter((s) => new Date(s.startsAt) < now).slice(-3);
+  const nextMine = mine.find((s) => new Date(s.startsAt) > now);
+  for (const s of pastMine) bookings.push({ id: `bk-${n++}`, memberId: DEMO_MEMBER_ID, sessionId: s.id, status: "attended", createdAt: at(now, -10) });
+  if (nextMine) bookings.push({ id: `bk-${n++}`, memberId: DEMO_MEMBER_ID, sessionId: nextMine.id, status: "booked", createdAt: at(now, -1) });
+  return bookings;
+}
+
+function buildCheckIns(now: Date, members: Member[], rand: () => number): CheckIn[] {
+  const checkIns: CheckIn[] = [];
+  let n = 1;
+  const active = members.filter((m) => m.status === "active");
+  for (let d = -13; d <= 0; d++) {
+    const count = d === 0 ? 46 : 90 + Math.floor(rand() * 50);
+    for (let i = 0; i < count; i++) {
+      const m = active[Math.floor(rand() * active.length)];
+      const hour = 6 + Math.floor(rand() * 16);
+      const t = at(now, d, `${String(hour).padStart(2, "0")}:${String(Math.floor(rand() * 60)).padStart(2, "0")}`);
+      if (new Date(t) > now) continue;
+      checkIns.push({ id: `ci-${n++}`, memberId: m.id, at: t, method: rand() < 0.7 ? "qr" : "front-desk" });
+    }
+  }
+  return checkIns.sort((a, b) => b.at.localeCompare(a.at));
+}
+
+function buildPayments(now: Date, members: Member[], rand: () => number): Payment[] {
+  const methods: Payment["method"][] = ["cash", "card", "instapay", "vodafone-cash"];
+  const payments: Payment[] = [];
+  let n = 1;
+  for (const m of members) {
+    const plan = plans.find((p) => p.id === m.planId)!;
+    for (let month = 0; month < 3; month++) {
+      const daysAgo = month * 30 + Math.floor(rand() * 28);
+      payments.push({
+        id: `pay-${n++}`,
+        memberId: m.id,
+        amount: plan.priceMonthly,
+        method: methods[Math.floor(rand() * methods.length)],
+        description: `${plan.name} membership`,
+        paidAt: at(now, -daysAgo, "12:00"),
+        status: m.status === "pending" && month === 0 ? "pending" : "paid",
+      });
+    }
+  }
+  return payments.sort((a, b) => b.paidAt.localeCompare(a.paidAt));
+}
+
+function buildLeads(now: Date): Lead[] {
+  return [
+    { id: "lead-1", name: "Mohamed Samy", phone: "+20 122 555 0101", interest: "Free trial · Open Gym", source: "website", status: "new", createdAt: at(now, 0, "08:15") },
+    { id: "lead-2", name: "Reem Hosny", phone: "+20 111 555 0144", email: "reem@example.com", interest: "Sculpt Pilates", source: "instagram", status: "contacted", createdAt: at(now, -1, "19:40") },
+    { id: "lead-3", name: "Amr Galal", phone: "+20 100 555 0177", interest: "Personal training", source: "referral", status: "trial-booked", createdAt: at(now, -2, "13:05"), preferredDate: at(now, 1, "18:00") },
+    { id: "lead-4", name: "Sara Mounir", phone: "+20 127 555 0190", interest: "ASC partner offer", source: "partner", status: "new", createdAt: at(now, -2, "10:30") },
+    { id: "lead-5", name: "Khaled Fouad", phone: "+20 106 555 0122", interest: "Hybrid X", source: "walk-in", status: "converted", createdAt: at(now, -6, "17:20") },
+    { id: "lead-6", name: "Mai Ezzat", phone: "+20 115 555 0133", interest: "Nutrition Clinic", source: "website", status: "lost", createdAt: at(now, -9, "11:00") },
+  ];
+}
+
+export function createSeedState(now = new Date()): DemoState {
+  const rand = rng(40);
+  const members = buildMembers(now, rand);
+  const sessions = buildSessions(now);
+  return {
+    version: DEMO_STATE_VERSION,
+    currentMemberId: DEMO_MEMBER_ID,
+    members,
+    sessions,
+    bookings: buildBookings(now, members, sessions, rand),
+    checkIns: buildCheckIns(now, members, rand),
+    payments: buildPayments(now, members, rand),
+    leads: buildLeads(now),
+    announcements: [
+      { id: "an-1", title: "Hybrid X is back this week", body: "Sunday, Tuesday and Thursday at 5:00 PM with Coach Omar & Coach Farah. Book early, spots are limited.", createdAt: at(now, -1), pinned: true },
+      { id: "an-2", title: "Cold weather? Stay active.", body: "A little workout can turn your whole day around. Your body will thank you.", createdAt: at(now, -4) },
+    ],
+    offers: [
+      { id: "of-1", title: "Sporting Club members welcome", description: "2 free visits per member and 25% off the monthly Open Gym membership. Bring your club ID card.", partner: "ASC", code: "ASC25", validUntil: at(now, 40), audience: "public" },
+      { id: "of-2", title: "20% off at the Nutrition Clinic", description: "Exclusive to T40 members. Show your member QR at the clinic.", validUntil: at(now, 90), audience: "members" },
+      { id: "of-3", title: "Bring a friend", description: "Refer a friend and get one week free when they join.", code: "T40FRIEND", validUntil: at(now, 30), audience: "members" },
+    ],
+    workoutPlans: [
+      {
+        id: "wp-1",
+        memberId: DEMO_MEMBER_ID,
+        title: "Lean Strength · Phase 2",
+        assignedBy: "tr-farah",
+        days: [
+          { day: "Day A", focus: "Lower body", exercises: [{ name: "Back squat", sets: 4, reps: "8" }, { name: "Romanian deadlift", sets: 3, reps: "10" }, { name: "Walking lunges", sets: 3, reps: "12 / leg" }, { name: "Hip thrust", sets: 3, reps: "12" }] },
+          { day: "Day B", focus: "Upper body", exercises: [{ name: "Incline DB press", sets: 4, reps: "10" }, { name: "Lat pulldown", sets: 4, reps: "10" }, { name: "Seated row", sets: 3, reps: "12" }, { name: "Lateral raise", sets: 3, reps: "15" }] },
+          { day: "Day C", focus: "Core & conditioning", exercises: [{ name: "Plank", sets: 3, reps: "45s" }, { name: "Kettlebell swing", sets: 4, reps: "15" }, { name: "Cable crunch", sets: 3, reps: "15" }, { name: "Row machine", sets: 1, reps: "10 min" }] },
+        ],
+      },
+    ],
+  };
+}

@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/*
+ * T40 design tokens
+ * Industrial, premium, dark-first. Taken from the gym's own look:
+ * matte black walls, charcoal stone, white wordmark, ice-blue logo glow,
+ * electric-blue campaign posters and warm LED strip lighting.
+ *
+ * Every token below becomes a Tailwind utility, e.g. bg-ink-900,
+ * text-steel-400, border-line, text-blue-500, font-display.
+ */
+@theme {
+  /* Neutrals: black → charcoal → steel → white */
+  --color-ink-950: #050506;
+  --color-ink-900: #0a0a0c;   /* page background */
+  --color-ink-800: #111215;   /* raised surface */
+  --color-ink-700: #17181c;   /* card */
+  --color-ink-600: #1e2025;   /* card hover / input */
+  --color-ink-500: #2a2c32;   /* strong border */
+  --color-steel-400: #6b6f78; /* muted text */
+  --color-steel-300: #9a9ea7; /* secondary text */
+  --color-steel-200: #c9ccd2;
+  --color-bone: #f4f4f2;      /* primary text / white */
+
+  /* T40 blue: electric accent + ice glow */
+  --color-blue-300: #a9c8ff;  /* logo glow */
+  --color-blue-400: #6f9dff;
+  --color-blue-500: #2f6bff;  /* primary accent */
+  --color-blue-600: #1f52e0;
+  --color-blue-700: #173fb0;
+  --color-blue-950: #0b1638;
+
+  /* Warm LED accent, used sparingly (highlights, streaks) */
+  --color-amber-400: #f2b66b;
+
+  /* Status */
+  --color-success: #2fbf71;
+  --color-warning: #f2b66b;
+  --color-danger: #ef4444;
+
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow), var(--font-inter), ui-sans-serif, sans-serif;
+
+  --radius-card: 1.25rem;
+
+  --shadow-glow: 0 0 0 1px rgb(47 107 255 / 0.4), 0 8px 32px -8px rgb(47 107 255 / 0.55);
+  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 20px 40px -24px rgb(0 0 0 / 0.8);
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-ink-900 text-bone font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-blue-500 text-white;
+  }
+}
+
+@layer utilities {
+  /* Big condensed uppercase headlines, like the "HYBRID X" poster */
+  .text-display {
+    @apply font-display font-bold uppercase leading-[0.9] tracking-tight;
+  }
+  /* Small tracked labels, like "GYM & FITNESS ARENA" */
+  .text-eyebrow {
+    @apply text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-steel-300;
+  }
+  /* Brushed-stone background used behind hero sections */
+  .bg-industrial {
+    background:
+      radial-gradient(60% 50% at 80% 0%, rgb(47 107 255 / 0.18), transparent 70%),
+      radial-gradient(40% 40% at 0% 100%, rgb(242 182 107 / 0.06), transparent 70%),
+      linear-gradient(180deg, #111215 0%, #0a0a0c 100%);
+  }
+  /* Thin LED strip, like the gym's wall lighting */
+  .led-line {
+    background: linear-gradient(90deg, transparent, rgb(169 200 255 / 0.9), transparent);
+    height: 1px;
+  }
+  .text-glow {
+    text-shadow: 0 0 24px rgb(111 157 255 / 0.55);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
