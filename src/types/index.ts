@@ -106,6 +106,14 @@ export interface Member {
   trainerId?: ID;
   goals: string[];
   stats: { weightKg: number; bodyFatPct: number; streakDays: number; totalVisits: number };
+  /** Member app settings (optional: older saved states have none, defaults apply). */
+  preferences?: MemberPreferences;
+}
+
+export interface MemberPreferences {
+  classReminders: boolean;
+  offers: boolean;
+  announcements: boolean;
 }
 
 export type BookingStatus = "booked" | "attended" | "cancelled" | "no-show";
@@ -368,4 +376,6 @@ export interface DemoState {
   trainingPlans: TrainingPlan[];
   workoutLogs: WorkoutLog[];
   activeWorkout: ActiveWorkout | null;
+  /** Member app: notifications created before this time count as read. */
+  notificationsReadAt?: ISODate;
 }

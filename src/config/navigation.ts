@@ -36,15 +36,15 @@ export const siteFlows: NavItem[] = [
 export const appNav: NavItem[] = [
   { href: "/app", label: "Home", icon: "Home", built: true, tab: true },
   // One tab for the timetable, booking and "my bookings" (upcoming + previous)
-  { href: "/app/classes", label: "Classes", icon: "CalendarDays", built: false, tab: true },
+  { href: "/app/classes", label: "Classes", icon: "CalendarDays", built: true, tab: true },
   { href: "/app/training", label: "Training", icon: "Dumbbell", built: true, tab: true },
-  { href: "/app/check-in", label: "Check in", icon: "QrCode", built: false, tab: true },
-  { href: "/app/profile", label: "Profile", icon: "User", built: false, tab: true },
-  { href: "/app/membership", label: "Membership", icon: "BadgeCheck", built: false },
-  { href: "/app/personal-training", label: "Personal training", icon: "UserCheck", built: false },
-  { href: "/app/payments", label: "Payments", icon: "Wallet", built: false },
-  { href: "/app/offers", label: "Member offers", icon: "Tag", built: false },
-  { href: "/app/notifications", label: "Notifications", icon: "Bell", built: false },
+  { href: "/app/check-in", label: "Check in", icon: "QrCode", built: true, tab: true },
+  { href: "/app/profile", label: "Profile", icon: "User", built: true, tab: true },
+  { href: "/app/membership", label: "Membership", icon: "BadgeCheck", built: true },
+  { href: "/app/personal-training", label: "Personal training", icon: "UserCheck", built: true },
+  { href: "/app/payments", label: "Payments", icon: "Wallet", built: true },
+  { href: "/app/offers", label: "Member offers", icon: "Tag", built: true },
+  { href: "/app/notifications", label: "Notifications", icon: "Bell", built: true },
 ];
 
 export const adminNav: NavItem[] = [

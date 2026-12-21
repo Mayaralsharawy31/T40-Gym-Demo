@@ -11,6 +11,7 @@ import { bookSession, cancelBooking } from "@/lib/store/actions";
 import { startWorkout } from "@/lib/store/training-actions";
 import { nextPlanRoutine } from "@/lib/store/training-selectors";
 import { useDemoState } from "@/lib/store/demo-store";
+import { unreadCount } from "@/lib/store/notifications";
 import {
   classById, currentMember, isBookedBy, memberOffers, planById, spotsLeft, trainerById, upcomingSessions, weeklyAttendance,
 } from "@/lib/store/selectors";
@@ -78,7 +79,7 @@ export default function MemberHome() {
         <div className="flex items-center gap-1">
           <SmartLink href="/app/notifications" aria-label="Notifications" className="relative grid size-11 place-items-center rounded-full text-graphite hover:bg-black/5">
             <Bell className="size-[22px]" strokeWidth={1.7} />
-            <span className="absolute right-3 top-3 size-2 rounded-full bg-blue-500 ring-2 ring-paper" />
+            {unreadCount(state) > 0 && <span className="absolute right-3 top-3 size-2 rounded-full bg-blue-500 ring-2 ring-paper" />}
           </SmartLink>
           <SmartLink href="/app/profile" aria-label="Profile" className="grid size-9 place-items-center rounded-full bg-graphite text-xs font-semibold text-white">
             {initials(me.firstName, me.lastName)}

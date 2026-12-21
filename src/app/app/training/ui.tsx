@@ -13,7 +13,7 @@ import type { MuscleGroup } from "@/types";
  */
 
 export const inputLight =
-  "w-full rounded-lg border border-hairline bg-white px-3 py-2.5 text-[0.95rem] text-graphite placeholder:text-slate/60 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15";
+  "w-full rounded-lg border border-hairline bg-white px-3 py-2.5 text-base text-graphite placeholder:text-slate/60 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15";
 
 export function PageHeader({ title, back, right, subtitle }: { title: string; back?: string; right?: React.ReactNode; subtitle?: string }) {
   return (

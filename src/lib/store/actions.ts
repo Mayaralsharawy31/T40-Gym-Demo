@@ -231,3 +231,21 @@ export function saveRole(role: Omit<Role, "id"> & { id?: string }) {
 export function switchEmployee(employeeId: string) {
   updateState((s) => ({ ...s, currentEmployeeId: employeeId }));
 }
+
+/* ---- Member app: notifications & settings ---- */
+
+export function markNotificationsRead() {
+  updateState((s) => ({ ...s, notificationsReadAt: now() }));
+}
+
+export function updatePreferences(patch: Partial<NonNullable<Member["preferences"]>>, memberId?: string) {
+  updateState((s) => {
+    const who = memberId ?? s.currentMemberId;
+    return {
+      ...s,
+      members: s.members.map((m) => (m.id === who ? { ...m, preferences: { ...DEFAULT_PREFERENCES, ...m.preferences, ...patch } } : m)),
+    };
+  });
+}
+
+export const DEFAULT_PREFERENCES = { classReminders: true, offers: true, announcements: true };
