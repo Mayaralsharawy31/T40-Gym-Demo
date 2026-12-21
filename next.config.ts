@@ -2,7 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  // Pin the project root (there is an unrelated package-lock.json in the user's home folder).
+  allowedDevOrigins: [
+    "192.168.56.1",
+    "192.168.1.100",
+  ],
   turbopack: { root: __dirname },
 };
 

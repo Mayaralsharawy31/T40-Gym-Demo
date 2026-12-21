@@ -10,6 +10,12 @@ const barlow = Barlow_Condensed({ subsets: ["latin"], weight: ["500", "600", "70
 export const metadata: Metadata = {
   title: { default: "T40 Gym & Fitness Arena", template: "%s · T40" },
   description: "Premium quality. Close community. Unmatched experience. Kafr Abdou, Alexandria.",
+  formatDetection: {
+    telephone: false,
+    date: false,
+    email: false,
+    address: false,
+  },
 };
 
 export const viewport: Viewport = {

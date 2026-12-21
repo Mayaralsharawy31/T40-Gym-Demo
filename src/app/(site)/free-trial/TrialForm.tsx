@@ -111,12 +111,12 @@ export function TrialForm() {
         </fieldset>
 
         {/* 2. Date & time */}
-        <fieldset>
+        <fieldset className="min-w-0 w-full">
           <legend className="text-eyebrow mb-5">2 · Preferred day and time</legend>
-          <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+          <div className="no-scrollbar flex w-full min-w-0 gap-2 overflow-x-auto pb-2">
             {days.map((d, i) => (
               <button type="button" key={i} onClick={() => setDay(i)} aria-pressed={day === i}
-                className={cn("flex min-w-[4.25rem] flex-col items-center rounded-xl border px-3 py-2.5 transition-colors", day === i ? "border-blue-500 bg-blue-500/15" : "border-line text-steel-300 hover:border-line-strong")}>
+                className={cn("flex shrink-0 min-w-[4.25rem] flex-col items-center rounded-xl border px-3 py-2.5 transition-colors", day === i ? "border-blue-500 bg-blue-500/15" : "border-line text-steel-300 hover:border-line-strong")}>
                 <span className="text-[0.7rem] font-semibold uppercase tracking-wider">{d.toLocaleDateString("en-US", { weekday: "short" })}</span>
                 <span className="font-display text-2xl font-bold">{d.getDate()}</span>
               </button>
