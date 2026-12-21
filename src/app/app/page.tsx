@@ -7,7 +7,8 @@ import { Logo } from "@/components/brand/Logo";
 import { DemoPhoto } from "@/components/shared/DemoPhoto";
 import { SmartLink } from "@/components/shared/SmartLink";
 import { toast } from "@/components/shared/Toaster";
-import { bookSession, cancelBooking } from "@/lib/store/actions";
+import { cancelBooking } from "@/lib/store/actions";
+import { useBookClass } from "./BookClassDialog";
 import { startWorkout } from "@/lib/store/training-actions";
 import { nextPlanRoutine } from "@/lib/store/training-selectors";
 import { useDemoState } from "@/lib/store/demo-store";
@@ -46,6 +47,7 @@ function SectionTitle({ title, href, link }: { title: string; href?: string; lin
 export default function MemberHome() {
   const state = useDemoState();
   const router = useRouter();
+  const book = useBookClass();
   const upcoming = useMemo(() => (state ? upcomingSessions(state).slice(0, 6) : []), [state]);
 
   if (!state) {
@@ -212,7 +214,7 @@ export default function MemberHome() {
                   ) : (
                     <button
                       disabled={left === 0}
-                      onClick={() => { bookSession(session.id); toast(`Booked ${cls?.name} on ${formatWeekday(session.startsAt)} at ${formatTime(session.startsAt)}.`); }}
+                      onClick={() => book.ask(session.id)}
                       className="min-h-9 rounded-full bg-blue-600 px-4 text-xs font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-40"
                     >
                       Book
@@ -247,6 +249,7 @@ export default function MemberHome() {
         </ul>
       </section>
 
+      {book.dialog}
       <p className="mt-8 px-5 text-center text-[0.7rem] leading-relaxed text-slate/80">
         Demo preview · sample member data · photos are illustrative
       </p>

@@ -6,7 +6,8 @@ import { Check, Clock, Flame, MapPin } from "lucide-react";
 import { DemoPhoto } from "@/components/shared/DemoPhoto";
 import { toast } from "@/components/shared/Toaster";
 import { classes } from "@/data/gym";
-import { bookSession, cancelBooking } from "@/lib/store/actions";
+import { cancelBooking } from "@/lib/store/actions";
+import { useBookClass } from "../BookClassDialog";
 import { useDemoState } from "@/lib/store/demo-store";
 import { classById, isBookedBy, memberBookings, spotsLeft, trainerById } from "@/lib/store/selectors";
 import { cn, formatTime } from "@/lib/utils";
@@ -22,6 +23,7 @@ export function ClassesScreen() {
   const router = useRouter();
   const tab = params.get("tab") === "bookings" ? "bookings" : "schedule";
   const [open, setOpen] = useState<string | null>(null);
+  const book = useBookClass();
 
   if (!state) return <Loading />;
   const session = open ? state.sessions.find((s) => s.id === open) : undefined;
@@ -36,17 +38,21 @@ export function ClassesScreen() {
           options={[{ value: "schedule", label: "Schedule" }, { value: "bookings", label: "My bookings" }]}
         />
       </div>
-      {tab === "schedule" ? <Schedule state={state} onOpen={setOpen} /> : <MyBookings state={state} onOpen={setOpen} />}
-      <SessionSheet state={state} session={session} onClose={() => setOpen(null)} />
+      {tab === "schedule" ? <Schedule state={state} onOpen={setOpen} onBook={book.ask} /> : <MyBookings state={state} onOpen={setOpen} />}
+      <SessionSheet state={state} session={session} onClose={() => setOpen(null)} onBook={book.ask} />
+      {book.dialog}
     </div>
   );
 }
 
-function Schedule({ state, onOpen }: { state: DemoState; onOpen: (id: string) => void }) {
+function Schedule({ state, onOpen, onBook }: { state: DemoState; onOpen: (id: string) => void; onBook: (id: string) => void }) {
   const days = useMemo(() => nextDays(7), []);
-  const [day, setDay] = useState(0);
+  const [chosenDay, setDay] = useState<number | null>(null);
   const [cat, setCat] = useState<(typeof categories)[number]>("All");
   const now = Date.now();
+  // Open on the first day that still has classes (late in the evening that's tomorrow).
+  const firstOpen = days.findIndex((d) => state.sessions.some((s) => new Date(s.startsAt).toDateString() === d.toDateString() && new Date(s.startsAt).getTime() > now));
+  const day = chosenDay ?? Math.max(0, firstOpen);
 
   const onDay = (i: number) =>
     state.sessions
@@ -72,7 +78,7 @@ function Schedule({ state, onOpen }: { state: DemoState; onOpen: (id: string) =>
         <Empty>{day === 0 ? "No more classes today. Try tomorrow." : "No classes match this filter."}</Empty>
       ) : (
         <Group>
-          {list.map((s) => <SessionRow key={s.id} state={state} session={s} onOpen={onOpen} />)}
+          {list.map((s) => <SessionRow key={s.id} state={state} session={s} onOpen={onOpen} onBook={onBook} />)}
         </Group>
       )}
       <p className="mt-4 px-5 text-center text-[0.7rem] text-slate/80">Sample timetable · coaches and capacity are sample data</p>
@@ -80,7 +86,7 @@ function Schedule({ state, onOpen }: { state: DemoState; onOpen: (id: string) =>
   );
 }
 
-function SessionRow({ state, session, onOpen }: { state: DemoState; session: ClassSession; onOpen: (id: string) => void }) {
+function SessionRow({ state, session, onOpen, onBook }: { state: DemoState; session: ClassSession; onOpen: (id: string) => void; onBook: (id: string) => void }) {
   const cls = classById(session.classId);
   const left = spotsLeft(state, session);
   const booking = isBookedBy(state, session.id);
@@ -101,7 +107,7 @@ function SessionRow({ state, session, onOpen }: { state: DemoState; session: Cla
       ) : (
         <button
           disabled={left === 0}
-          onClick={() => { bookSession(session.id); toast(`Booked ${cls?.name} at ${formatTime(session.startsAt)}.`); }}
+          onClick={() => onBook(session.id)}
           className={cn(btnSmall, "bg-blue-600 text-white hover:bg-blue-700")}
         >
           Book
@@ -162,7 +168,7 @@ function MyBookings({ state, onOpen }: { state: DemoState; onOpen: (id: string) 
   );
 }
 
-function SessionSheet({ state, session, onClose }: { state: DemoState; session?: ClassSession; onClose: () => void }) {
+function SessionSheet({ state, session, onClose, onBook }: { state: DemoState; session?: ClassSession; onClose: () => void; onBook: (id: string) => void }) {
   const cls = session && classById(session.classId);
   const coach = session && trainerById(session.trainerId);
   const booking = session && isBookedBy(state, session.id);
@@ -197,7 +203,7 @@ function SessionSheet({ state, session, onClose }: { state: DemoState; session?:
                 Cancel booking
               </button>
             ) : (
-              <button className={cn(btnPrimary, "w-full")} disabled={left === 0} onClick={() => { bookSession(session.id); toast(`Booked ${cls.name}.`); onClose(); }}>
+              <button className={cn(btnPrimary, "w-full")} disabled={left === 0} onClick={() => { onClose(); onBook(session.id); }}>
                 {left === 0 ? "Class is full" : "Book this class"}
               </button>
             ))}
