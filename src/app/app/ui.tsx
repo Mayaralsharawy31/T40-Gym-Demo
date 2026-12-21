@@ -81,9 +81,9 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
       aria-checked={checked}
       aria-label={label}
       onClick={() => onChange(!checked)}
-      className={cn("relative h-[31px] w-[51px] shrink-0 rounded-full transition-colors", checked ? "bg-blue-600" : "bg-black/15")}
+      className={cn("relative block h-[31px] w-[51px] shrink-0 rounded-full p-0 transition-colors", checked ? "bg-blue-600" : "bg-black/15")}
     >
-      <span className={cn("absolute top-0.5 size-[27px] rounded-full bg-white shadow transition-transform", checked ? "translate-x-[22px]" : "translate-x-0.5")} />
+      <span className={cn("absolute left-[2px] top-[2px] size-[27px] rounded-full bg-white shadow transition-transform", checked ? "translate-x-[20px]" : "translate-x-0")} />
     </button>
   );
 }
