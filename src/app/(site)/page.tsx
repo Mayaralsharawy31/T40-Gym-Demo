@@ -13,12 +13,6 @@ const signature = [
   { id: "cls-pilates", title: ["Sculpt", "Pilates"], coaches: "Coach Lina" },
 ];
 
-const facilityPhotos = [
-  { src: "/images/facility-hall.jpg", alt: "Training floor", label: "Training floor" },
-  { src: "/images/facility-rack.jpg", alt: "Squat racks", label: "Strength zone" },
-  { src: "/images/facility-cardio.jpg", alt: "Cardio machines", label: "Cardio deck" },
-];
-
 const team = trainers.filter((t) => t.photo).slice(0, 4);
 
 /**
@@ -111,33 +105,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* WHAT'S INSIDE: photo-led, one large image with two smaller ones and a quiet list */}
+      {/* WHAT'S INSIDE: compact service cards */}
       <section className="bg-ink-900">
         <div className="mx-auto max-w-7xl px-5 py-18 md:px-8 md:py-20">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <h2 className="text-display text-5xl md:text-7xl">Built for every goal</h2>
             <p className="max-w-md leading-relaxed text-steel-300">From open gym to coached classes and nutrition support, everything you need to train with purpose.</p>
           </div>
-          <div className="mt-10 grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:items-stretch">
-            <div className="grid auto-rows-[10rem] grid-cols-2 gap-3 md:auto-rows-[12rem] md:gap-4">
-              {facilityPhotos.map((f, i) => (
-                <DemoPhoto key={f.src} src={f.src} alt={f.alt} sizes="(max-width: 1024px) 50vw, 30vw" className={i === 0 ? "col-span-2 h-full" : "h-full"}>
-                  <span className="absolute bottom-3 left-3 rounded-full bg-ink-950/70 px-3 py-1 text-xs font-medium backdrop-blur">{f.label}</span>
-                </DemoPhoto>
-              ))}
-            </div>
-            <ul className="flex flex-col justify-center divide-y divide-line">
-              {gym.amenities.map((a) => (
-                <li key={a.id} className="flex gap-4 py-4 first:pt-0 last:pb-0">
-                  <Icon name={a.icon} className="mt-1 size-5 shrink-0 text-blue-400" />
-                  <div>
-                    <h3 className="font-display text-2xl font-bold uppercase tracking-tight">{a.title}</h3>
-                    <p className="mt-0.5 text-sm leading-relaxed text-steel-300">{a.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {gym.amenities.map((a) => (
+              <li key={a.id} className="rounded-xl border border-line bg-ink-800 p-5 transition-[border-color,box-shadow] duration-500 ease-out hover:border-blue-400/30 hover:shadow-[0_0_22px_-8px_rgb(47_107_255/0.25)] md:p-6 motion-reduce:transition-none">
+                <span className="inline-flex size-10 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400">
+                  <Icon name={a.icon} className="size-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 font-display text-2xl font-bold uppercase tracking-tight text-bone">{a.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-steel-300">{a.description}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
