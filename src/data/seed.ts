@@ -8,7 +8,7 @@ import { createTrainingSeed } from "./seed-training";
  * generator keeps the numbers identical across resets.
  */
 
-export const DEMO_STATE_VERSION = 9;
+export const DEMO_STATE_VERSION = 10;
 export const DEMO_MEMBER_ID = "mem-001";
 export const DEMO_EMPLOYEE_ID = "emp-owner";
 
@@ -71,7 +71,7 @@ function buildMembers(now: Date, rand: () => number): Member[] {
       planId: plans.filter((p) => p.active)[Math.floor(rand() * 3)].id,
       status,
       membershipEndsAt: at(now, endsIn),
-      trainerId: rand() < 0.3 ? ["tr-adam", "tr-karim", "tr-nour", "tr-salma"][Math.floor(rand() * 4)] : undefined,
+      trainerId: rand() < 0.35 ? ["tr-adam", "tr-lina", "tr-karim", "tr-nour", "tr-salma"][Math.floor(rand() * 5)] : undefined,
       goals: [GOALS[Math.floor(rand() * GOALS.length)]],
       stats: {
         weightKg: Math.round((female ? 55 : 72) + rand() * 25),

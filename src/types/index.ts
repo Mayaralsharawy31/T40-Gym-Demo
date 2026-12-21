@@ -378,4 +378,6 @@ export interface DemoState {
   activeWorkout: ActiveWorkout | null;
   /** Member app: notifications created before this time count as read. */
   notificationsReadAt?: ISODate;
+  /** Coach app: which coach is "logged in" (defaults to Coach Lina, the demo member's coach). */
+  currentTrainerId?: ID;
 }

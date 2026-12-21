@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Globe, LayoutDashboard, Palette, RotateCcw, Smartphone, X, Layers } from "lucide-react";
+import { Dumbbell, Globe, LayoutDashboard, Palette, RotateCcw, Smartphone, X, Layers } from "lucide-react";
 import { resetDemo } from "@/lib/store/demo-store";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { href: "/", label: "Website", icon: Globe, match: (p: string) => !p.startsWith("/app") && !p.startsWith("/admin") && !p.startsWith("/design") },
+  { href: "/", label: "Website", icon: Globe, match: (p: string) => !p.startsWith("/app") && !p.startsWith("/admin") && !p.startsWith("/design") && !p.startsWith("/coach") },
   { href: "/app", label: "Member app", icon: Smartphone, match: (p: string) => p.startsWith("/app") },
+  { href: "/coach", label: "Coach app", icon: Dumbbell, match: (p: string) => p.startsWith("/coach") },
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard, match: (p: string) => p.startsWith("/admin") },
   { href: "/design", label: "Design system", icon: Palette, match: (p: string) => p.startsWith("/design") },
 ];
@@ -28,7 +29,7 @@ export function DemoSwitcher() {
     <div
       className={cn(
         "fixed z-50 print:hidden",
-        pathname.startsWith("/app") ? "left-1/2 top-1.5 -translate-x-1/2 md:left-auto md:right-5 md:top-auto md:bottom-5 md:translate-x-0" : "bottom-5 right-5",
+        pathname.startsWith("/app") || pathname.startsWith("/coach") ? "left-1/2 top-1.5 -translate-x-1/2 md:left-auto md:right-5 md:top-auto md:bottom-5 md:translate-x-0" : "bottom-5 right-5",
       )}
     >
       {open ? (

@@ -249,3 +249,14 @@ export function updatePreferences(patch: Partial<NonNullable<Member["preferences
 }
 
 export const DEFAULT_PREFERENCES = { classReminders: true, offers: true, announcements: true };
+
+/* ---- Coach app ---- */
+
+export function switchCoach(trainerId: string) {
+  updateState((s) => ({ ...s, currentTrainerId: trainerId }));
+}
+
+/** Coach marks a class booking as attended / no-show (or back to booked). */
+export function setBookingStatus(bookingId: string, status: "booked" | "attended" | "no-show") {
+  updateState((s) => ({ ...s, bookings: s.bookings.map((b) => (b.id === bookingId ? { ...b, status } : b)) }));
+}
