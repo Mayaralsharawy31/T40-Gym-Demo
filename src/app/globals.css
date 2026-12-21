@@ -140,6 +140,31 @@
   .text-glow {
     text-shadow: 0 0 24px rgb(111 157 255 / 0.55);
   }
+  /* Neon-sign flicker for the hero tagline: flickers on at load,
+     then a brief flicker every few seconds. Off for reduced motion. */
+  .neon-flicker {
+    animation: neon-on 1.4s linear 0.3s both, neon-idle 7s linear 2s infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .neon-flicker { animation: none; }
+  }
+  @keyframes neon-on {
+    0% { opacity: 0.15; text-shadow: none; }
+    8% { opacity: 1; }
+    12% { opacity: 0.2; text-shadow: none; }
+    20% { opacity: 1; }
+    24% { opacity: 0.35; text-shadow: none; }
+    40% { opacity: 1; }
+    44% { opacity: 0.6; }
+    100% { opacity: 1; text-shadow: 0 0 24px rgb(111 157 255 / 0.55); }
+  }
+  @keyframes neon-idle {
+    0%, 88%, 100% { opacity: 1; text-shadow: 0 0 24px rgb(111 157 255 / 0.55); }
+    89% { opacity: 0.45; text-shadow: none; }
+    90% { opacity: 1; }
+    92% { opacity: 0.6; text-shadow: 0 0 8px rgb(111 157 255 / 0.3); }
+    93% { opacity: 1; text-shadow: 0 0 30px rgb(111 157 255 / 0.7); }
+  }
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }

@@ -43,7 +43,7 @@ export default function HomePage() {
             <p className="text-eyebrow mb-6">T40 Gym</p>
             <h1 className="text-display text-6xl md:text-8xl">
               Built to <br />
-              <span className="text-blue-400 text-glow">Be Different</span>
+              <span className="neon-flicker text-blue-400 text-glow">Be Different</span>
             </h1>
             <p className="mt-6 max-w-lg text-lg text-steel-200">{gym.motto} Open gym, signature classes and expert coaching under one roof.</p>
             <div className="mt-10 flex flex-wrap gap-3">
